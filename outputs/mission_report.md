@@ -7,22 +7,22 @@
 
 | AOI | Data Source | Season (P90) | Random Mean | Highest-Peak | NETRA Optimized | Blind-Zone Drop vs Peak | Redundancy (≥2) | Dual-Modal |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Ladakh High-Altitude Ridge | `copernicus_glo30` | Winter Snow/Wind (P90) | 23.3% | 18.8% | **47.8%** | **35.8%** | 25.2% | 2.6% |
-| Arunachal Forested Valley | `copernicus_glo30` | Monsoon Fog/Cloud (P90) | 8.4% | 4.3% | **24.6%** | **21.2%** | 0.0% | 0.0% |
+| Ladakh High-Altitude Ridge | `isro_cartodem_30m` | Winter Snow/Wind (P90) | 20.0% | 18.9% | **47.5%** | **35.3%** | 25.0% | 2.6% |
+| Arunachal Forested Valley | `isro_cartodem_30m` | Monsoon Fog/Cloud (P90) | 7.4% | 8.5% | **23.8%** | **16.8%** | 0.0% | 0.0% |
 
 ## 2. Clear (P50) vs Degraded (P90) & Monte Carlo Uncertainty (±σ_z + Weather)
 
 | AOI | NETRA Clear (P50) | NETRA Degraded (P90) | MC Mean ± Std | MC P10–P90 | Peak MC P10–P90 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Ladakh High-Altitude Ridge | 52.6% | 47.8% | 47.3% ± 0.7% | 46.7–48.0% | 17.3–19.6% |
-| Arunachal Forested Valley | 37.3% | 24.6% | 24.5% ± 1.6% | 22.8–26.3% | 3.6–4.8% |
+| Ladakh High-Altitude Ridge | 52.4% | 47.5% | 46.9% ± 0.8% | 46.2–47.7% | 17.3–19.9% |
+| Arunachal Forested Valley | 32.3% | 23.8% | 23.4% ± 1.6% | 21.2–25.4% | 7.9–8.8% |
 
 ## 3. Compiled C++17 Engine Parity & Latency Benchmark
 
-- **Full tile (`1000×1000` @ `30 m`, single-core CPU):** Python `522.6 ms` vs C++17 **`22.96 ms`** (best `22.80 ms`) → **`22.8×` speedup** (target `< 50 ms`).
-- **EO-IR full tile (`1000×1000` @ `30 m`):** C++17 **`16.14 ms`**.
-- **Planning grid (`200×200` @ `150 m`):** Python `71.83 ms` vs C++17 `0.96 ms` (`74.9×` speedup).
-- **Numerical parity (Radar):** max `|ΔP_d| = 2.32e-06`, coverage diff `= 0.00e+00` (tolerance `<= 1e-4`).
+- **Full tile (`1000×1000` @ `30 m`, single-core CPU):** Python `548.4 ms` vs C++17 **`24.03 ms`** (best `23.70 ms`) → **`22.8×` speedup** (target `< 50 ms`).
+- **EO-IR full tile (`1000×1000` @ `30 m`):** C++17 **`15.56 ms`**.
+- **Planning grid (`200×200` @ `150 m`):** Python `74.56 ms` vs C++17 `0.93 ms` (`80.3×` speedup).
+- **Numerical parity (Radar):** max `|ΔP_d| = 1.58e-06`, coverage diff `= 0.00e+00` (tolerance `<= 1e-4`).
 - **Numerical parity (EO-IR):** max `|ΔP_d| = 5.96e-08`, coverage diff `= 0.00e+00`.
 
 ## 4. Key Findings

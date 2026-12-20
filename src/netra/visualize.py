@@ -96,7 +96,7 @@ def fig01_terrain_and_clutter(
         fig.colorbar(im1, ax=ax1, fraction=0.046, pad=0.03, label="dB")
 
     fig.subplots_adjust(hspace=0.42, wspace=0.28)
-    fig.suptitle("NETRA Operational AOIs: Copernicus GLO-30 Relief & Clutter Proxy", fontsize=12.5, fontweight="bold", y=1.01)
+    fig.suptitle("NETRA Operational AOIs: ISRO CartoDEM 30 m Relief & Clutter Proxy", fontsize=12.5, fontweight="bold", y=1.01)
     fig.savefig(out_path)
     plt.close(fig)
 

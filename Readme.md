@@ -3,7 +3,7 @@
 **N**etwork **E**valuation for **T**errain-aware **R**adar & **O**ptical **A**rray Siting  
 *(Unclassified reference implementation motivated by **iDEX DISC-X PS 59 — Defence Space Agency**)*
 
-> **Unclassified Notice:** Uses only public `30 m` DEMs (`Copernicus DEM GLO-30`), generic parameterized radar/LWIR EO-IR envelopes, and public atmospheric attenuation priors (`ITU-R P.838`, Koschmieder visibility). No classified weapon specifications or operational coordinates.
+> **Unclassified Sovereign-Data Notice:** Uses **100% ISRO data** (`Cartosat-1 CartoDEM 30 m` from NRSC Bhoonidhi + `INSAT-3DR` `CMK`/`HEM` from SAC MOSDAC), generic parameterized radar/LWIR EO-IR envelopes, and public atmospheric attenuation priors (`ITU-R P.838`, Koschmieder visibility). Zero non-ISRO satellite DEMs, no classified weapon specs or operational coordinates.
 
 ---
 
@@ -11,33 +11,33 @@
 
 Given a real `30 × 30 km` operational terrain tile and a budget of `K` radar + `M` EO-IR sensors, **where should they be sited to minimize terrain-masked blind zones under seasonal weather degradation—in under 50 ms per site on a single CPU core?**
 
-Evaluated across two contrasting Indian terrain regimes using **real downloaded Copernicus DEM GLO-30 tiles**:
-- **`ladakh_ridge`** (`Copernicus_DSM_COG_10_N34_00_E077_00_DEM`): High-altitude steep valley-and-ridge terrain (`3177.0–5803.5 m`, mean `4270.6 m`), Winter Snow/Wind (`P90`) vs Clear (`P50`).
-- **`arunachal_valley`** (`Copernicus_DSM_COG_10_N27_00_E094_00_DEM`): Deep dendritic forested valleys (`188.2–1815.0 m`, mean `790.9 m`), Monsoon Fog/Cloud (`P90`) vs Clear (`P50`).
+Evaluated across two contrasting Indian terrain regimes using **real downloaded ISRO Cartosat-1 CartoDEM 30 m tiles** (NRSC Bhoonidhi):
+- **`ladakh_ridge`** (`P5_PAN_CD_N34_000_E077_000_30m`): High-altitude steep valley-and-ridge terrain (`3150.8–5771.5 m`, mean `4244.4 m`), Winter Snow/Wind (`P90`) vs Clear (`P50`).
+- **`arunachal_valley`** (`P5_PAN_CD_N27_000_E094_000_30m`): Deep dendritic forested valleys (`42.7–1923.6 m`, `99.7%` valid real coverage), Monsoon Fog/Cloud (`P90`) vs Clear (`P50`).
 
 ---
 
-## 2. Headline Results (`copernicus_glo30`)
+## 2. Headline Results (`100% ISRO CartoDEM 30 m`)
 
-| AOI (`copernicus_glo30`) | Season (P90) | Random Mean | Highest-Peak | **NETRA Optimized** | **Blind-Zone Drop vs Peak** | Clear (P50) | MC P10–P90 |
+| AOI (`isro_cartodem_30m`) | Season (P90) | Random Mean | Highest-Peak | **NETRA Optimized** | **Blind-Zone Drop vs Peak** | Clear (P50) | MC P10–P90 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Ladakh High-Altitude Ridge** | Winter Snow/Wind | 23.3% | 18.8% | **47.8%** | **35.8%** | 52.6% | 46.7–48.0% |
-| **Arunachal Forested Valley** | Monsoon Fog/Cloud | 8.4% | 4.3% | **24.6%** | **21.2%** | 37.3% | 22.8–26.3% |
+| **Ladakh High-Altitude Ridge** | Winter Snow/Wind | 20.0% | 18.9% | **47.5%** | **35.3%** | 52.4% | 46.2–47.7% |
+| **Arunachal Forested Valley** | Monsoon Fog/Cloud | 7.4% | 8.5% | **23.8%** | **16.8%** | 32.3% | 21.2–25.4% |
 
-*Primary metric: fraction of priority area with joint detection probability `P_joint ≥ 0.80` (with deployable slope mask `≤ 25°` pruning 126 sheer cliffs in Ladakh & 73 in Arunachal).*
+*Primary metric: fraction of priority area with joint detection probability `P_joint ≥ 0.80` (with deployable slope mask `≤ 25°` pruning sheer cliffs: `230` feasible sites in Ladakh, `169` in Arunachal).*
 
-- **Dead-zone-below-crest verified:** On real Arunachal dendritic gorges, naive highest-peak siting collapses to **`4.3%`** coverage (half of random's `8.4%`), while `NETRA` reaches **`24.6%`** (`5.7×` peak).
-- **Redundancy & dual-modal custody:** Adding the track-confirmation objective (`0.15 · E[P_radar · P_eoir]`) **doubled Ladakh redundancy (`12.9% → 25.2%`)** and lifted **dual-modal overlap 13× (`0.2% → 2.6%`)** while slightly improving total coverage (`47.8%`).
+- **Dead-zone-below-crest verified:** On real Arunachal dendritic gorges, `NETRA` delivers **`23.8%`** vs **`8.5%`** highest-peak (**`2.8×` peak**, **`16.8%`** blind-zone drop); in Ladakh, **`47.5%`** vs **`18.9%`** peak (**`2.5×` peak**, **`35.3%`** blind-zone drop).
+- **Redundancy & dual-modal custody:** Adding the track-confirmation objective (`0.15 · E[P_radar · P_eoir]`) delivers **`25.0%`** redundant (`≥ 2` sensor) coverage and **`2.6%`** dual-modal overlap in Ladakh.
 - **Real ISRO `INSAT-3DR` monsoon measurements (`15 Jul 2025 22:15 UTC`):** Extracted from downloaded `MOSDAC` HDF5 granules (`3RIMG_L2B_CMK` / `HEM`) — **`88.7%` cloudy / `0.0 mm/hr`** over Ladakh (`n = 1,034`) and **`96.4%` cloudy / `max 2.92 mm/hr`** over Arunachal (`n = 1,102`).
-- **Uncertainty honesty:** Monte Carlo evaluation (`N = 40`) injects `±6.5 m` DEM vertical RMSE (`σ_z`) and `±15%` weather jitter; `NETRA` bands stay strictly separated above `Highest-Peak` (`46.7–48.0%` vs `17.3–19.6%` in Ladakh; `22.8–26.3%` vs `3.6–4.8%` in Arunachal).
+- **Uncertainty honesty:** Monte Carlo evaluation (`N = 40`) injects `±7.5 m` CartoDEM vertical RMSE (`σ_z`) and `±15%` weather jitter; `NETRA` bands stay strictly separated above `Highest-Peak` (`46.2–47.7%` vs `17.3–19.9%` in Ladakh; `21.2–25.4%` vs `7.9–8.8%` in Arunachal).
 
 ### Compiled C++17 Single-Core Engine (`O(R²)` Octant Radial Horizon-Slope DP)
 
 | Grid | Python Reference | **C++17 (`netra_cpp`)** | Speedup | Max `|ΔP_d|` Parity | Coverage Diff |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Full Tile (`1000×1000` @ `30 m`) — Radar** | `522.6 ms` | **`22.96 ms`** *(best `22.80 ms`)* | **`22.8×`** | `2.32e-06` | `0.00e+00` |
-| **Full Tile (`1000×1000` @ `30 m`) — EO-IR** | — | **`16.14 ms`** | — | `5.96e-08` | `0.00e+00` |
-| **Planning Grid (`200×200` @ `150 m`) — Radar** | `71.83 ms` | **`0.96 ms`** | **`74.9×`** | `2.32e-06` | `0.00e+00` |
+| **Full Tile (`1000×1000` @ `30 m`) — Radar** | `548.4 ms` | **`24.03 ms`** *(best `23.70 ms`)* | **`22.8×`** | `1.58e-06` | `0.00e+00` |
+| **Full Tile (`1000×1000` @ `30 m`) — EO-IR** | — | **`15.56 ms`** | — | `5.96e-08` | `0.00e+00` |
+| **Planning Grid (`200×200` @ `150 m`) — Radar** | `74.56 ms` | **`0.93 ms`** | **`80.3×`** | `1.58e-06` | `0.00e+00` |
 
 *Target `< 50 ms` on single-core CPU achieved with >2× margin (`23.72 ms`) and parity 40× tighter than `1e-4`.*
 

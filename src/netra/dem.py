@@ -1,4 +1,4 @@
-"""Terrain DEM loading, public Copernicus GLO-30 fetching, and synthetic regimes."""
+"""Terrain DEM loading: 100% sovereign ISRO Cartosat-1 CartoDEM 30 m (+ synthetic unit-test fallback)."""
 
 from __future__ import annotations
 
@@ -22,7 +22,62 @@ WORLDCOVER_CLUTTER_DB = {
     90: 1.8,  # Herbaceous wetland
 }
 
-COPERNICUS_S3_BASE = "https://copernicus-dem-30m.s3.amazonaws.com"
+def load_cartodem_tif(
+    aoi_name: str,
+    lat_center: float,
+    lon_center: float,
+    size_m: float,
+    target_shape: tuple[int, int],
+    cartodem_dir: Path,
+) -> np.ndarray | None:
+    """Load and crop a local ISRO Cartosat-1 CartoDEM 30 m GeoTIFF (from Bhoonidhi)."""
+    aoi_dir = cartodem_dir / aoi_name
+    if not aoi_dir.exists():
+        return None
+    tifs = sorted(aoi_dir.rglob("*.tif"))
+    # Prefer DEM product GeoTIFF over ancillary masks
+    dem_tifs = [p for p in tifs if "dem" in p.name.lower()] or tifs
+    if not dem_tifs:
+        return None
+
+    try:
+        import rasterio
+        from rasterio.enums import Resampling
+        from rasterio.windows import from_bounds
+    except ImportError:
+        return None
+
+    half_lat = (size_m / 2.0) / 111320.0
+    half_lon = (size_m / 2.0) / (111320.0 * max(np.cos(np.radians(lat_center)), 0.1))
+
+    with rasterio.open(dem_tifs[0]) as src:
+        win = from_bounds(
+            lon_center - half_lon,
+            lat_center - half_lat,
+            lon_center + half_lon,
+            lat_center + half_lat,
+            src.transform,
+        )
+        arr = src.read(
+            1,
+            window=win,
+            out_shape=target_shape,
+            resampling=Resampling.bilinear,
+            boundless=True,
+            fill_value=np.nan,
+        ).astype(np.float32)
+        nodata = src.nodata
+        valid = np.isfinite(arr)
+        if nodata is not None:
+            valid &= arr != nodata
+        if not np.any(valid):
+            return None
+        # Catch classic CartoDEM fill/stereo-void sentinels (< 0 m inland)
+        valid &= arr > 0.0
+        if not np.any(valid):
+            return None
+        arr[~valid] = float(np.nanmedian(arr[valid]))
+        return arr
 
 
 @dataclass
@@ -176,70 +231,11 @@ def landcover_to_clutter_db(landcover_code: np.ndarray) -> np.ndarray:
 
 
 def try_fetch_copernicus_dem(
-    tile_name: str,
-    lat_center: float,
-    lon_center: float,
-    size_m: float,
-    target_shape: tuple[int, int],
-    cache_dir: Path,
-    timeout_s: float = 15.0,
+    *args: Any,
+    **kwargs: Any,
 ) -> np.ndarray | None:
-    """Attempt windowed read of a real Copernicus GLO-30 COG tile via rasterio.
-
-    Returns float32 (H, W) elevation array in meters, or None if unreachable.
-    """
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    cached_npz = cache_dir / f"{tile_name}_{target_shape[0]}x{target_shape[1]}.npz"
-    if cached_npz.exists():
-        data = np.load(cached_npz)
-        return data["elevation_m"].astype(np.float32)
-
-    try:
-        import rasterio
-        from rasterio.enums import Resampling
-        from rasterio.windows import from_bounds
-    except ImportError:
-        return None
-
-    url = f"{COPERNICUS_S3_BASE}/{tile_name}/{tile_name}.tif"
-    half_lat = (size_m / 2.0) / 111320.0
-    half_lon = (size_m / 2.0) / (111320.0 * max(np.cos(np.radians(lat_center)), 0.1))
-
-    try:
-        env_opts = {
-            "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
-            "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
-            "GDAL_HTTP_TIMEOUT": str(int(timeout_s)),
-            "GDAL_HTTP_CONNECTTIMEOUT": "8",
-            "AWS_NO_SIGN_REQUEST": "YES",
-        }
-        with rasterio.Env(**env_opts):
-            with rasterio.open(url) as src:
-                win = from_bounds(
-                    lon_center - half_lon,
-                    lat_center - half_lat,
-                    lon_center + half_lon,
-                    lat_center + half_lat,
-                    src.transform,
-                )
-                arr = src.read(
-                    1,
-                    window=win,
-                    out_shape=target_shape,
-                    resampling=Resampling.bilinear,
-                ).astype(np.float32)
-                nodata = src.nodata
-                if nodata is not None:
-                    valid = np.isfinite(arr) & (arr != nodata)
-                    if not np.any(valid):
-                        return None
-                    arr[~valid] = float(np.nanmedian(arr[valid]))
-                if np.allclose(arr, arr[0, 0]):
-                    return None
-                np.savez_compressed(cached_npz, elevation_m=arr)
-                return arr
-    except Exception:
-        return None
+    """Removed: NETRA v3.0 uses 100% sovereign ISRO CartoDEM 30 m."""
+    return None
 
 
 def load_aoi_tile(
@@ -273,19 +269,19 @@ def load_aoi_tile(
     elev = elev_synth
     source = f"synthetic_{regime}"
 
-    if try_real_dem and aoi_cfg.get("copernicus_tile") and cache_dir is not None:
-        real_elev = try_fetch_copernicus_dem(
-            tile_name=str(aoi_cfg["copernicus_tile"]),
+    if try_real_dem and cache_dir is not None:
+        carto_dir = cache_dir.parent / "isro" / "cartodem"
+        real_elev = load_cartodem_tif(
+            aoi_name=aoi_name,
             lat_center=lat_c,
             lon_center=lon_c,
             size_m=size_m,
             target_shape=shape,
-            cache_dir=cache_dir,
+            cartodem_dir=carto_dir,
         )
         if real_elev is not None:
             elev = real_elev
-            source = "copernicus_glo30"
-            # Re-derive elevation-stratified land cover prior for real DEM
+            source = "isro_cartodem_30m"
             norm_h = (elev - elev.min()) / max(float(elev.max() - elev.min()), 1e-6)
             if regime == "forested_valley":
                 lc = np.full(shape, 10, dtype=np.uint8)

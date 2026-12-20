@@ -127,7 +127,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run NETRA multi-sensor siting simulation")
     parser.add_argument("--config", type=Path, default=ROOT / "configs" / "config.yaml")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "outputs")
-    parser.add_argument("--synthetic-only", action="store_true", help="Skip Copernicus GLO-30 network fetch")
+    parser.add_argument("--synthetic-only", action="store_true", help="Skip real ISRO CartoDEM tiles and use synthetic fallback")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -425,7 +425,8 @@ def main() -> None:
     isro_weather = json.loads(isro_weather_path.read_text(encoding="utf-8")) if isro_weather_path.exists() else {}
     metrics = {
         "project": "NETRA",
-        "version": "2.0",
+        "version": "3.0-ISRO",
+        "data_provenance": "100% Sovereign ISRO (Cartosat-1 CartoDEM 30 m + INSAT-3DR CMK/HEM)",
         "coverage_threshold": cov_thr,
         "max_deployable_slope_deg": float(opt_cfg.get("max_deployable_slope_deg", 25.0)),
         "dual_modal_weight": float(opt_cfg.get("dual_modal_weight", 0.0)),

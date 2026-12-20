@@ -17,10 +17,10 @@ aois:
   ladakh_ridge:
     label: "Ladakh High-Altitude Ridge"
     regime: "high_altitude_ridge"
-    # Public Copernicus GLO-30 1x1 deg tile reference (fallback: synthetic)
+    # Sovereign ISRO Cartosat-1 CartoDEM 30 m (NRSC Bhoonidhi)
     lat_center: 34.15
     lon_center: 77.65
-    copernicus_tile: "Copernicus_DSM_COG_10_N34_00_E077_00_DEM"
+    cartodem_id: "P5_PAN_CD_N34_000_E077_000_30m"
     base_elevation_m: 3600.0
     relief_m: 1850.0
     default_season: "winter_degraded"
@@ -28,9 +28,9 @@ aois:
   arunachal_valley:
     label: "Arunachal Forested Valley"
     regime: "forested_valley"
-    lat_center: 27.95
+    lat_center: 27.65
     lon_center: 94.35
-    copernicus_tile: "Copernicus_DSM_COG_10_N27_00_E094_00_DEM"
+    cartodem_id: "P5_PAN_CD_N27_000_E094_000_30m"
     base_elevation_m: 900.0
     relief_m: 2100.0
     default_season: "monsoon_degraded"
@@ -97,7 +97,7 @@ optimizer:
 
 uncertainty:
   mc_samples: 40
-  dem_sigma_z_m: 6.5             # Copernicus GLO-30 typical vertical RMSE in steep terrain
+  dem_sigma_z_m: 7.5             # CartoDEM v3 R1 typical vertical RMSE in steep Himalayan terrain
   weather_jitter_frac: 0.15
 
 benchmark:
