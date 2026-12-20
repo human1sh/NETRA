@@ -92,6 +92,8 @@ optimizer:
   sa_temp_decay: 0.975
   use_local_swap: true
   min_site_separation_m: 1800.0
+  max_deployable_slope_deg: 25.0  # exclude sheer cliff faces for vehicle/tower access
+  dual_modal_weight: 0.15         # reward radar + EO-IR track-confirmation overlap
 
 uncertainty:
   mc_samples: 40

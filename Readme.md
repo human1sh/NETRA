@@ -21,22 +21,23 @@ Evaluated across two contrasting Indian terrain regimes using **real downloaded 
 
 | AOI (`copernicus_glo30`) | Season (P90) | Random Mean | Highest-Peak | **NETRA Optimized** | **Blind-Zone Drop vs Peak** | Clear (P50) | MC P10–P90 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Ladakh High-Altitude Ridge** | Winter Snow/Wind | 19.0% | 18.8% | **47.7%** | **35.6%** | 52.3% | 45.9–47.9% |
-| **Arunachal Forested Valley** | Monsoon Fog/Cloud | 8.5% | 4.3% | **24.6%** | **21.2%** | 37.3% | 22.8–26.3% |
+| **Ladakh High-Altitude Ridge** | Winter Snow/Wind | 23.3% | 18.8% | **47.8%** | **35.8%** | 52.6% | 46.7–48.0% |
+| **Arunachal Forested Valley** | Monsoon Fog/Cloud | 8.4% | 4.3% | **24.6%** | **21.2%** | 37.3% | 22.8–26.3% |
 
-*Primary metric: fraction of priority area with joint detection probability `P_joint ≥ 0.80`.*
+*Primary metric: fraction of priority area with joint detection probability `P_joint ≥ 0.80` (with deployable slope mask `≤ 25°` pruning 126 sheer cliffs in Ladakh & 73 in Arunachal).*
 
-- **Dead-zone-below-crest verified:** On real Arunachal dendritic gorges, naive highest-peak siting collapses to **`4.3%`** coverage (half of random's `8.5%`), while `NETRA` reaches **`24.6%`** (`5.7×` peak).
-- **Redundancy & seasonality:** Ladakh reaches **`12.9%`** redundant (`≥ 2` sensor) coverage (`0.2%` dual-modal in winter); clear-sky (`P50`) coverage rises to **`52.3%`** (Ladakh) and **`37.3%`** (Arunachal).
-- **Uncertainty honesty:** Monte Carlo evaluation (`N = 40`) injects `±6.5 m` DEM vertical RMSE (`σ_z`) and `±15%` weather jitter; `NETRA` bands stay strictly separated above `Highest-Peak` (`45.9–47.9%` vs `17.3–19.6%` in Ladakh; `22.8–26.3%` vs `3.6–4.8%` in Arunachal).
+- **Dead-zone-below-crest verified:** On real Arunachal dendritic gorges, naive highest-peak siting collapses to **`4.3%`** coverage (half of random's `8.4%`), while `NETRA` reaches **`24.6%`** (`5.7×` peak).
+- **Redundancy & dual-modal custody:** Adding the track-confirmation objective (`0.15 · E[P_radar · P_eoir]`) **doubled Ladakh redundancy (`12.9% → 25.2%`)** and lifted **dual-modal overlap 13× (`0.2% → 2.6%`)** while slightly improving total coverage (`47.8%`).
+- **Real ISRO `INSAT-3DR` monsoon measurements (`15 Jul 2025 22:15 UTC`):** Extracted from downloaded `MOSDAC` HDF5 granules (`3RIMG_L2B_CMK` / `HEM`) — **`88.7%` cloudy / `0.0 mm/hr`** over Ladakh (`n = 1,034`) and **`96.4%` cloudy / `max 2.92 mm/hr`** over Arunachal (`n = 1,102`).
+- **Uncertainty honesty:** Monte Carlo evaluation (`N = 40`) injects `±6.5 m` DEM vertical RMSE (`σ_z`) and `±15%` weather jitter; `NETRA` bands stay strictly separated above `Highest-Peak` (`46.7–48.0%` vs `17.3–19.6%` in Ladakh; `22.8–26.3%` vs `3.6–4.8%` in Arunachal).
 
 ### Compiled C++17 Single-Core Engine (`O(R²)` Octant Radial Horizon-Slope DP)
 
 | Grid | Python Reference | **C++17 (`netra_cpp`)** | Speedup | Max `|ΔP_d|` Parity | Coverage Diff |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Full Tile (`1000×1000` @ `30 m`) — Radar** | `530.7 ms` | **`23.72 ms`** *(best `23.35 ms`)* | **`22.4×`** | `2.32e-06` | `0.00e+00` |
-| **Full Tile (`1000×1000` @ `30 m`) — EO-IR** | — | **`16.39 ms`** | — | `5.96e-08` | `0.00e+00` |
-| **Planning Grid (`200×200` @ `150 m`) — Radar** | `70.98 ms` | **`0.89 ms`** | **`79.9×`** | `2.32e-06` | `0.00e+00` |
+| **Full Tile (`1000×1000` @ `30 m`) — Radar** | `522.6 ms` | **`22.96 ms`** *(best `22.80 ms`)* | **`22.8×`** | `2.32e-06` | `0.00e+00` |
+| **Full Tile (`1000×1000` @ `30 m`) — EO-IR** | — | **`16.14 ms`** | — | `5.96e-08` | `0.00e+00` |
+| **Planning Grid (`200×200` @ `150 m`) — Radar** | `71.83 ms` | **`0.96 ms`** | **`74.9×`** | `2.32e-06` | `0.00e+00` |
 
 *Target `< 50 ms` on single-core CPU achieved with >2× margin (`23.72 ms`) and parity 40× tighter than `1e-4`.*
 

@@ -179,10 +179,17 @@ def main() -> None:
         atms_deg[aoi_name] = deg_atm
 
         print(f"  source={tile.source}, shape={tile.shape}, season={deg_atm.label}")
+        max_slope = float(opt_cfg.get("max_deployable_slope_deg", 25.0))
         pool_deg = build_candidate_pool(
-            tile, deg_atm, radar_params, eoir_params, stride=stride, edge_margin_cells=edge_margin
+            tile,
+            deg_atm,
+            radar_params,
+            eoir_params,
+            stride=stride,
+            edge_margin_cells=edge_margin,
+            max_deployable_slope_deg=max_slope,
         )
-        print(f"  precomputed {pool_deg.n_candidates} candidate sites")
+        print(f"  precomputed {pool_deg.n_candidates} feasible sites (slope <= {max_slope:.0f} deg)")
 
         rand_res, rand_stats = optimize_random_baseline(
             pool_deg,
@@ -414,10 +421,16 @@ def main() -> None:
     )
     fig16_atmosphere_and_glare_physics(eoir_params, out_dir / "17_atmosphere_and_glare_physics.png")
 
+    isro_weather_path = out_dir / "isro_weather_extracted.json"
+    isro_weather = json.loads(isro_weather_path.read_text(encoding="utf-8")) if isro_weather_path.exists() else {}
     metrics = {
         "project": "NETRA",
+        "version": "2.0",
         "coverage_threshold": cov_thr,
+        "max_deployable_slope_deg": float(opt_cfg.get("max_deployable_slope_deg", 25.0)),
+        "dual_modal_weight": float(opt_cfg.get("dual_modal_weight", 0.0)),
         "aois": aoi_reports,
+        "isro_insat3dr_weather": isro_weather,
         "benchmark": bench,
     }
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")

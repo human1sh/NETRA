@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 
 from .atmosphere import AtmosphereState
-from .dem import TerrainTile
+from .dem import TerrainTile, compute_slope_deg
 from .propagation import (
     ArrayEvaluation,
     EOIRParams,
@@ -66,14 +66,19 @@ def build_candidate_pool(
     eoir_params: EOIRParams,
     stride: int = 10,
     edge_margin_cells: int = 6,
+    max_deployable_slope_deg: float | None = None,
 ) -> CandidatePool:
     """Sample feasible terrain sites and precompute radar/EO-IR P_d vectors."""
     h, w = tile.shape
+    slope_deg = compute_slope_deg(tile.elevation_m, tile.resolution_m) if max_deployable_slope_deg is not None else None
     coords: list[tuple[int, int]] = []
     for r in range(edge_margin_cells, h - edge_margin_cells, stride):
         for c in range(edge_margin_cells, w - edge_margin_cells, stride):
             # Exclude open water cells as sensor tower sites
             if tile.landcover_code[r, c] == 80:
+                continue
+            # Exclude sheer inaccessible cliff faces if slope limit is active
+            if slope_deg is not None and float(slope_deg[r, c]) > float(max_deployable_slope_deg):
                 continue
             coords.append((r, c))
 
@@ -118,18 +123,26 @@ def _score_selection(
     radar_idx: list[int],
     eoir_idx: list[int],
     coverage_threshold: float,
+    dual_modal_weight: float = 0.0,
 ) -> tuple[float, float]:
     """Return (objective, coverage_frac) for a candidate placement."""
-    q = np.ones(pool.radar_pd.shape[1], dtype=np.float32)
+    n_pm = pool.radar_pd.shape[1]
+    q_rad = np.ones(n_pm, dtype=np.float32)
+    q_eoir = np.ones(n_pm, dtype=np.float32)
     for i in radar_idx:
-        q *= 1.0 - pool.radar_pd[i]
+        q_rad *= 1.0 - pool.radar_pd[i]
     for i in eoir_idx:
-        q *= 1.0 - pool.eoir_pd[i]
-    p_joint = 1.0 - q
+        q_eoir *= 1.0 - pool.eoir_pd[i]
+    p_joint = 1.0 - (q_rad * q_eoir)
     cov = float(np.mean(p_joint >= coverage_threshold))
     mean_p = float(np.mean(p_joint))
-    # Strictly monotone submodular core + coverage fraction bonus
-    obj = 0.70 * mean_p + 0.30 * cov
+    # Track-confirmation bonus: reward radar + LWIR overlap for cross-verified custody
+    dual_bonus = 0.0
+    if dual_modal_weight > 0.0 and radar_idx and eoir_idx:
+        p_rad = 1.0 - q_rad
+        p_eoir = 1.0 - q_eoir
+        dual_bonus = float(dual_modal_weight) * float(np.mean(p_rad * p_eoir))
+    obj = 0.70 * mean_p + 0.30 * cov + dual_bonus
     return obj, cov
 
 
@@ -256,6 +269,7 @@ def optimize_netra(
     """Greedy submodular maximization + 1-swap local search + simulated annealing."""
     dmat = _dist_matrix_m(pool)
     min_sep_m = float(opt_cfg.get("min_site_separation_m", 1800.0))
+    dual_w = float(opt_cfg.get("dual_modal_weight", 0.0))
     sa_iters = int(opt_cfg.get("sa_iterations", 120))
     sa_temp = float(opt_cfg.get("sa_temp_init", 0.015))
     sa_decay = float(opt_cfg.get("sa_temp_decay", 0.975))
@@ -274,7 +288,7 @@ def optimize_netra(
         for c in range(pool.n_candidates):
             if c in used or not _is_separated(c, used, dmat, min_sep_m):
                 continue
-            obj, cov = _score_selection(pool, r_idx + [c], e_idx, coverage_threshold)
+            obj, cov = _score_selection(pool, r_idx + [c], e_idx, coverage_threshold, dual_w)
             if obj > best_obj:
                 best_obj, best_cov, best_c = obj, cov, c
         if best_c >= 0:
@@ -288,7 +302,7 @@ def optimize_netra(
         for c in range(pool.n_candidates):
             if c in used or not _is_separated(c, used, dmat, min_sep_m):
                 continue
-            obj, cov = _score_selection(pool, r_idx, e_idx + [c], coverage_threshold)
+            obj, cov = _score_selection(pool, r_idx, e_idx + [c], coverage_threshold, dual_w)
             if obj > best_obj:
                 best_obj, best_cov, best_c = obj, cov, c
         if best_c >= 0:
@@ -296,7 +310,7 @@ def optimize_netra(
             step += 1
             history.append({"step": float(step), "phase": 0.0, "objective": best_obj, "coverage": best_cov})
 
-    cur_obj, cur_cov = _score_selection(pool, r_idx, e_idx, coverage_threshold)
+    cur_obj, cur_cov = _score_selection(pool, r_idx, e_idx, coverage_threshold, dual_w)
     best_r, best_e = list(r_idx), list(e_idx)
     best_obj, best_cov = cur_obj, cur_cov
 
@@ -320,7 +334,7 @@ def optimize_netra(
                             continue
                         trial_r = (others + [c]) if kind == "radar" else r_idx
                         trial_e = e_idx if kind == "radar" else (others + [c])
-                        obj, cov = _score_selection(pool, trial_r, trial_e, coverage_threshold)
+                        obj, cov = _score_selection(pool, trial_r, trial_e, coverage_threshold, dual_w)
                         if obj > slot_obj + 1e-6:
                             slot_obj, slot_cov, slot_best = obj, cov, c
                     if slot_best != orig:
@@ -356,7 +370,7 @@ def optimize_netra(
             else:
                 trial_e[s_idx] = cand
 
-            new_obj, new_cov = _score_selection(pool, trial_r, trial_e, coverage_threshold)
+            new_obj, new_cov = _score_selection(pool, trial_r, trial_e, coverage_threshold, dual_w)
             delta = new_obj - cur_obj
             if delta > 0.0 or (temp > 1e-8 and rng.random() < np.exp(delta / temp)):
                 r_idx, e_idx = trial_r, trial_e

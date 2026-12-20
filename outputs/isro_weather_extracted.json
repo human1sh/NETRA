@@ -1,0 +1,45 @@
+{
+  "source": "ISRO MOSDAC INSAT-3DR (15 Jul 2025 22:15 UTC)",
+  "cmk_file": "monsoon_cmk__3RIMG_15JUL2025_2215_L2B_CMK_V01R00.h5",
+  "hem_file": "monsoon_hem__3RIMG_15JUL2025_2215_L2B_HEM_V01R00.h5",
+  "cmk_flags": {
+    "0": "Clear",
+    "1": "Cloudy",
+    "2": "Probably_Clear",
+    "3": "Probably_Cloudy"
+  },
+  "aois": {
+    "ladakh_ridge": {
+      "lat_center": 34.15,
+      "lon_center": 77.65,
+      "cmk_pixels": 1034,
+      "cmk_cloud_frac": 0.8868,
+      "cmk_hist": {
+        "0": 29,
+        "1": 711,
+        "2": 88,
+        "3": 206
+      },
+      "hem_pixels": 1034,
+      "hem_rain_mean_mm_hr": 0.0,
+      "hem_rain_p90_mm_hr": 0.0,
+      "hem_rain_max_mm_hr": 0.0
+    },
+    "arunachal_valley": {
+      "lat_center": 27.95,
+      "lon_center": 94.35,
+      "cmk_pixels": 1102,
+      "cmk_cloud_frac": 0.9637,
+      "cmk_hist": {
+        "0": 3,
+        "1": 986,
+        "2": 37,
+        "3": 76
+      },
+      "hem_pixels": 1102,
+      "hem_rain_mean_mm_hr": 0.0526,
+      "hem_rain_p90_mm_hr": 0.1186,
+      "hem_rain_max_mm_hr": 2.9242
+    }
+  }
+}
