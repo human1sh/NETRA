@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# C++ build artifacts
+cpp/build/
+*.so
+*.o
+*.a
+
+# Raw DEM / WorldCover / ERA5 data caches (keep repo lightweight)
+data/
+*.tif
+*.tiff
+*.nc
+*.h5
+*.hdf5
+
+# Secrets & local credentials
+.env
+.env.*
+
+# Scratch & logs
+*.log
+.DS_Store

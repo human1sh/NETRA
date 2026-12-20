@@ -1,0 +1,377 @@
+{
+  "project": "NETRA",
+  "coverage_threshold": 0.8,
+  "aois": {
+    "ladakh_ridge": {
+      "label": "Ladakh High-Altitude Ridge",
+      "source": "copernicus_glo30",
+      "regime": "high_altitude_ridge",
+      "shape": [
+        200,
+        200
+      ],
+      "resolution_m": 150.0,
+      "n_candidates": 361,
+      "degraded": {
+        "season_name": "winter_degraded",
+        "season_label": "Winter Snow/Wind (P90)",
+        "random_stats": {
+          "coverage_mean": 0.19018825954861113,
+          "coverage_std": 0.0876956710088565,
+          "coverage_p10": 0.09770236545138888,
+          "coverage_p50": 0.16597493489583331,
+          "coverage_p90": 0.3334364149305556,
+          "blind_zone_mean": 0.8098117404513887,
+          "redundancy_mean": 0.019143337673611115,
+          "diversity_mean": 0.008871799045138889
+        },
+        "peak": {
+          "coverage_frac": 0.1875271267361111,
+          "blind_zone_frac": 0.8124728732638888,
+          "redundancy_frac": 0.010009765625,
+          "diversity_frac": 0.004937065972222222,
+          "sites": [
+            {
+              "row": 116,
+              "col": 176,
+              "kind": "radar"
+            },
+            {
+              "row": 56,
+              "col": 136,
+              "kind": "radar"
+            },
+            {
+              "row": 16,
+              "col": 96,
+              "kind": "eoir"
+            },
+            {
+              "row": 76,
+              "col": 136,
+              "kind": "eoir"
+            }
+          ]
+        },
+        "netra": {
+          "coverage_frac": 0.4766710069444444,
+          "blind_zone_frac": 0.5233289930555556,
+          "redundancy_frac": 0.1288519965277778,
+          "diversity_frac": 0.002495659722222222,
+          "sites": [
+            {
+              "row": 76,
+              "col": 26,
+              "kind": "radar"
+            },
+            {
+              "row": 186,
+              "col": 76,
+              "kind": "radar"
+            },
+            {
+              "row": 36,
+              "col": 36,
+              "kind": "eoir"
+            },
+            {
+              "row": 16,
+              "col": 166,
+              "kind": "eoir"
+            }
+          ]
+        },
+        "blind_zone_reduction_pct_vs_peak": 35.58812727454842
+      },
+      "clear": {
+        "netra_coverage_frac": 0.5228135850694444,
+        "peak_coverage_frac": 0.2479926215277778
+      },
+      "mc_netra": {
+        "n_samples": 40.0,
+        "coverage_mean": 0.47082790798611107,
+        "coverage_std": 0.007838809606197905,
+        "coverage_p10": 0.4594590928819445,
+        "coverage_p50": 0.47135416666666663,
+        "coverage_p90": 0.47858072916666666,
+        "blind_zone_mean": 0.5291720920138889,
+        "redundancy_mean": 0.12106662326388888,
+        "diversity_mean": 0.0030802408854166663
+      },
+      "mc_peak": {
+        "n_samples": 40.0,
+        "coverage_mean": 0.1849209255642361,
+        "coverage_std": 0.010516644787818812,
+        "coverage_p10": 0.17291124131944444,
+        "coverage_p50": 0.1836208767361111,
+        "coverage_p90": 0.19596354166666669,
+        "blind_zone_mean": 0.8150790744357639,
+        "redundancy_mean": 0.010092502170138889,
+        "diversity_mean": 0.0045918782552083325
+      },
+      "pareto": [
+        {
+          "n_radar": 1.0,
+          "n_eoir": 0.0,
+          "total_sensors": 1.0,
+          "netra_coverage": 0.3592393663194444,
+          "peak_coverage": 0.12152777777777778,
+          "netra_redundancy": 0.0,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 1.0,
+          "n_eoir": 1.0,
+          "total_sensors": 2.0,
+          "netra_coverage": 0.3690592447916667,
+          "peak_coverage": 0.121826171875,
+          "netra_redundancy": 0.004530164930555556,
+          "netra_diversity": 0.004530164930555556
+        },
+        {
+          "n_radar": 2.0,
+          "n_eoir": 0.0,
+          "total_sensors": 2.0,
+          "netra_coverage": 0.4753960503472222,
+          "peak_coverage": 0.1875,
+          "netra_redundancy": 0.12657335069444445,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 2.0,
+          "n_eoir": 1.0,
+          "total_sensors": 3.0,
+          "netra_coverage": 0.4756673177083333,
+          "peak_coverage": 0.1875271267361111,
+          "netra_redundancy": 0.12657335069444445,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 2.0,
+          "n_eoir": 2.0,
+          "total_sensors": 4.0,
+          "netra_coverage": 0.4766710069444444,
+          "peak_coverage": 0.1875271267361111,
+          "netra_redundancy": 0.1288519965277778,
+          "netra_diversity": 0.002495659722222222
+        },
+        {
+          "n_radar": 3.0,
+          "n_eoir": 2.0,
+          "total_sensors": 5.0,
+          "netra_coverage": 0.5596788194444444,
+          "peak_coverage": 0.1980251736111111,
+          "netra_redundancy": 0.3270128038194444,
+          "netra_diversity": 0.007432725694444444
+        },
+        {
+          "n_radar": 3.0,
+          "n_eoir": 3.0,
+          "total_sensors": 6.0,
+          "netra_coverage": 0.5609266493055556,
+          "peak_coverage": 0.19813368055555555,
+          "netra_redundancy": 0.3317599826388889,
+          "netra_diversity": 0.013427734375
+        }
+      ]
+    },
+    "arunachal_valley": {
+      "label": "Arunachal Forested Valley",
+      "source": "copernicus_glo30",
+      "regime": "forested_valley",
+      "shape": [
+        200,
+        200
+      ],
+      "resolution_m": 150.0,
+      "n_candidates": 334,
+      "degraded": {
+        "season_name": "monsoon_degraded",
+        "season_label": "Monsoon Fog/Cloud (P90)",
+        "random_stats": {
+          "coverage_mean": 0.08548177083333333,
+          "coverage_std": 0.03731453147842316,
+          "coverage_p10": 0.033618164062500004,
+          "coverage_p50": 0.07567003038194445,
+          "coverage_p90": 0.1330783420138889,
+          "blind_zone_mean": 0.9145182291666666,
+          "redundancy_mean": 0.0020819769965277775,
+          "diversity_mean": 0.00013563368055555556
+        },
+        "peak": {
+          "coverage_frac": 0.04296875,
+          "blind_zone_frac": 0.95703125,
+          "redundancy_frac": 0.0005425347222222222,
+          "diversity_frac": 0.0005425347222222222,
+          "sites": [
+            {
+              "row": 96,
+              "col": 6,
+              "kind": "radar"
+            },
+            {
+              "row": 186,
+              "col": 166,
+              "kind": "radar"
+            },
+            {
+              "row": 86,
+              "col": 16,
+              "kind": "eoir"
+            },
+            {
+              "row": 96,
+              "col": 126,
+              "kind": "eoir"
+            }
+          ]
+        },
+        "netra": {
+          "coverage_frac": 0.2460666232638889,
+          "blind_zone_frac": 0.7539333767361112,
+          "redundancy_frac": 0.0,
+          "diversity_frac": 0.0,
+          "sites": [
+            {
+              "row": 166,
+              "col": 46,
+              "kind": "radar"
+            },
+            {
+              "row": 66,
+              "col": 176,
+              "kind": "radar"
+            },
+            {
+              "row": 66,
+              "col": 76,
+              "kind": "eoir"
+            },
+            {
+              "row": 106,
+              "col": 86,
+              "kind": "eoir"
+            }
+          ]
+        },
+        "blind_zone_reduction_pct_vs_peak": 21.22165532879818
+      },
+      "clear": {
+        "netra_coverage_frac": 0.3731282552083333,
+        "peak_coverage_frac": 0.17201063368055555
+      },
+      "mc_netra": {
+        "n_samples": 40.0,
+        "coverage_mean": 0.24541897243923608,
+        "coverage_std": 0.015789684325541047,
+        "coverage_p10": 0.22792154947916665,
+        "coverage_p50": 0.24254014756944442,
+        "coverage_p90": 0.26331651475694445,
+        "blind_zone_mean": 0.7545810275607638,
+        "redundancy_mean": 2.0345052083333332e-05,
+        "diversity_mean": 0.0
+      },
+      "mc_peak": {
+        "n_samples": 40.0,
+        "coverage_mean": 0.04346923828125,
+        "coverage_std": 0.006358245826888608,
+        "coverage_p10": 0.03564724392361111,
+        "coverage_p50": 0.04341634114583333,
+        "coverage_p90": 0.048263888888888884,
+        "blind_zone_mean": 0.95653076171875,
+        "redundancy_mean": 0.0005215115017361112,
+        "diversity_mean": 0.000518798828125
+      },
+      "pareto": [
+        {
+          "n_radar": 1.0,
+          "n_eoir": 0.0,
+          "total_sensors": 1.0,
+          "netra_coverage": 0.1340060763888889,
+          "peak_coverage": 0.023328993055555556,
+          "netra_redundancy": 0.0,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 1.0,
+          "n_eoir": 1.0,
+          "total_sensors": 2.0,
+          "netra_coverage": 0.1340060763888889,
+          "peak_coverage": 0.023328993055555556,
+          "netra_redundancy": 0.0,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 2.0,
+          "n_eoir": 0.0,
+          "total_sensors": 2.0,
+          "netra_coverage": 0.24560546875,
+          "peak_coverage": 0.04296875,
+          "netra_redundancy": 0.0,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 2.0,
+          "n_eoir": 1.0,
+          "total_sensors": 3.0,
+          "netra_coverage": 0.24560546875,
+          "peak_coverage": 0.04296875,
+          "netra_redundancy": 0.0,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 2.0,
+          "n_eoir": 2.0,
+          "total_sensors": 4.0,
+          "netra_coverage": 0.2460666232638889,
+          "peak_coverage": 0.04296875,
+          "netra_redundancy": 0.0,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 3.0,
+          "n_eoir": 2.0,
+          "total_sensors": 5.0,
+          "netra_coverage": 0.3495551215277778,
+          "peak_coverage": 0.10196940104166667,
+          "netra_redundancy": 0.002685546875,
+          "netra_diversity": 0.0
+        },
+        {
+          "n_radar": 3.0,
+          "n_eoir": 3.0,
+          "total_sensors": 6.0,
+          "netra_coverage": 0.3504231770833333,
+          "peak_coverage": 0.10196940104166667,
+          "netra_redundancy": 0.002685546875,
+          "netra_diversity": 0.0
+        }
+      ]
+    }
+  },
+  "benchmark": {
+    "cpp_available": true,
+    "plan_grid": [
+      200,
+      200
+    ],
+    "full_grid": [
+      1000,
+      1000
+    ],
+    "radar_parity_max_abs_diff": 2.3245811462402344e-06,
+    "radar_parity_coverage_diff": 0.0,
+    "eoir_parity_max_abs_diff": 5.960464477539063e-08,
+    "eoir_parity_coverage_diff": 0.0,
+    "full_parity_max_abs_diff": 2.652406692504883e-06,
+    "full_parity_coverage_diff": 0.0,
+    "py_plan_mean_ms": 70.9797873084123,
+    "cpp_plan_mean_ms": 0.8878570282831788,
+    "plan_speedup_x": 79.94506440486671,
+    "py_full_radar_ms": 530.7401850586757,
+    "cpp_full_radar_mean_ms": 23.718113219365478,
+    "cpp_full_radar_best_ms": 23.349922033958137,
+    "cpp_full_eoir_mean_ms": 16.38788436539471,
+    "full_speedup_x": 22.37699854747866
+  }
+}

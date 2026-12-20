@@ -1,0 +1,105 @@
+# NETRA Configuration — Unclassified Generic Sensor & Terrain Parameters
+# Reference: iDEX DISC-X PS 59 (Defence Space Agency)
+
+project:
+  name: NETRA
+  seed: 42
+  coverage_threshold: 0.80  # P_joint >= 0.80 defines covered cell
+
+grid:
+  size_m: 30000.0           # 30 x 30 km operational tile
+  resolution_m: 30.0        # 30 m DEM posting (1000 x 1000 full benchmark)
+  opt_resolution_m: 150.0   # 200 x 200 planning grid for fast optimization
+  candidate_stride: 10      # candidate sites sampled every N planning cells
+  edge_margin_cells: 6      # keep sensors away from tile boundary
+
+aois:
+  ladakh_ridge:
+    label: "Ladakh High-Altitude Ridge"
+    regime: "high_altitude_ridge"
+    # Public Copernicus GLO-30 1x1 deg tile reference (fallback: synthetic)
+    lat_center: 34.15
+    lon_center: 77.65
+    copernicus_tile: "Copernicus_DSM_COG_10_N34_00_E077_00_DEM"
+    base_elevation_m: 3600.0
+    relief_m: 1850.0
+    default_season: "winter_degraded"
+    priority_min_elev_offset_m: -100.0
+  arunachal_valley:
+    label: "Arunachal Forested Valley"
+    regime: "forested_valley"
+    lat_center: 27.95
+    lon_center: 94.35
+    copernicus_tile: "Copernicus_DSM_COG_10_N27_00_E094_00_DEM"
+    base_elevation_m: 900.0
+    relief_m: 2100.0
+    default_season: "monsoon_degraded"
+    priority_min_elev_offset_m: -100.0
+
+sensors:
+  radar:
+    count: 2
+    mast_height_m: 25.0
+    target_height_m: 30.0        # low-altitude air/surface target AGL
+    max_range_m: 24000.0
+    frequency_ghz: 9.4           # generic X-band surveillance radar
+    ref_range_m: 18000.0         # range at which free-space SNR == snr_ref_db
+    snr_ref_db: 12.0
+    snr_detect_50_db: 6.0        # logistic midpoint for P_d = 0.5
+    snr_slope_db: 2.2            # logistic scale parameter
+    min_grazing_deg: 0.15        # minimum grazing angle above clutter
+    fresnel_clearance_frac: 0.60 # first Fresnel zone clearance fraction
+    refraction_k: 1.3333333333   # 4/3 effective Earth radius factor
+  eoir:
+    count: 2
+    mast_height_m: 18.0
+    target_height_m: 15.0
+    max_range_m: 14000.0
+    contrast_threshold: 0.05     # Koschmieder contrast threshold (C = 0.05)
+    lwir_extinction_scale: 0.40  # LWIR (8-12 um) haze extinction vs visible EO
+    cloud_obscuration_weight: 0.50  # LWIR partial penetration in light cloud/mist
+    solar_azimuth_deg: 135.0     # SE morning sun azimuth (from North, CW)
+    solar_elevation_deg: 28.0
+    glare_half_angle_deg: 22.0
+    glare_penalty: 0.35          # multiplicative attenuation inside glare cone
+    p_detect_clear_max: 0.96
+
+atmosphere:
+  seasons:
+    clear_p50:
+      label: "Clear (P50)"
+      rain_rate_mm_hr: 0.5
+      visibility_km: 25.0
+      cloud_fog_prob: 0.08
+      humidity_pct: 38.0
+    winter_degraded:
+      label: "Winter Snow/Wind (P90)"
+      rain_rate_mm_hr: 4.0
+      visibility_km: 9.5
+      cloud_fog_prob: 0.30
+      humidity_pct: 62.0
+    monsoon_degraded:
+      label: "Monsoon Fog/Cloud (P90)"
+      rain_rate_mm_hr: 22.0
+      visibility_km: 3.5
+      cloud_fog_prob: 0.68
+      humidity_pct: 92.0
+
+optimizer:
+  random_seeds: 20
+  sa_iterations: 120
+  sa_temp_init: 0.015
+  sa_temp_decay: 0.975
+  use_local_swap: true
+  min_site_separation_m: 1800.0
+
+uncertainty:
+  mc_samples: 40
+  dem_sigma_z_m: 6.5             # Copernicus GLO-30 typical vertical RMSE in steep terrain
+  weather_jitter_frac: 0.15
+
+benchmark:
+  full_grid_size: 1000           # 1000 x 1000 @ 30 m = 30 x 30 km
+  num_repeats: 5
+  target_latency_ms: 50.0
+  parity_tol: 1.0e-4

@@ -1,0 +1,114 @@
+{
+  "created_at_utc": "2026-12-20T19:20:14.271474+00:00",
+  "bhoonidhi": {
+    "auth": "ok",
+    "ladakh_ridge": {
+      "CartoSat-1_PAN_CartoDEM_30m": {
+        "status": "online",
+        "count": 2,
+        "sample_ids": [
+          "P5_PAN_CD_N34_000_E077_000_30m",
+          "P5_PAN_CD_N33_000_E077_000_30m"
+        ]
+      },
+      "ResourceSat-2A_LISS3_L2": {
+        "status": "online",
+        "count": 5,
+        "sample_ids": [
+          "RA317DEC2026052032009600047PSANSTUC00GTDF",
+          "RA312DEC2026051961009500047PSANSTUC00GTDF",
+          "RA312DEC2026051961009500046PSANSTUC00GTDF"
+        ]
+      },
+      "EOS-04_SAR-MRS_L2B": {
+        "status": "online",
+        "count": 5,
+        "sample_ids": [
+          "E04_SAR_MRS_16DEC2026_350004606593_26699_STUC00ZTD_3956_6_DH_D_R_N34042_E078750",
+          "E04_SAR_MRS_07DEC2026_341005144877_26563_STUC00ZTD_3732_6_DH_D_R_N34042_E077349",
+          "E04_SAR_MRS_29NOV2026_333004611913_26442_STUC00ZTD_3541_6_DH_D_R_N34042_E078746"
+        ]
+      }
+    },
+    "arunachal_valley": {
+      "CartoSat-1_PAN_CartoDEM_30m": {
+        "status": "online",
+        "count": 2,
+        "sample_ids": [
+          "P5_PAN_CD_N28_000_E094_000_30m",
+          "P5_PAN_CD_N27_000_E094_000_30m"
+        ]
+      },
+      "ResourceSat-2A_LISS3_L2": {
+        "status": "online",
+        "count": 5,
+        "sample_ids": [
+          "RA306DEC2026051875011300052PSANSTUC00GTDF",
+          "RA306DEC2026051875011300051PSANSTUC00GTDF",
+          "RA301DEC2026051804011200052PSANSTUC00GTDF"
+        ]
+      },
+      "EOS-04_SAR-MRS_L2B": {
+        "status": "online",
+        "count": 5,
+        "sample_ids": [
+          "E04_SAR_MRS_04DEC2026_338234037677_26532_STUC00ZTD_3686_6_DH_D_R_N27672_E094258",
+          "E04_SAR_MRS_04DEC2026_338234017302_26532_STUC00ZTD_3686_5_DH_D_R_N28948_E094513",
+          "E04_SAR_MRS_22NOV2026_326110503295_26343_STUC00ZTD_3389_14_DH_A_L_N27704_E094916"
+        ]
+      }
+    }
+  },
+  "mosdac": {
+    "auth": "ok",
+    "monsoon_cloud_mask": {
+      "dataset_id": "3RIMG_L2B_CMK",
+      "date": "2025-07-15",
+      "count": 12,
+      "sample": [
+        {
+          "id": "15851313",
+          "identifier": "3RIMG_15JUL2025_2345_L2B_CMK_V01R00.h5"
+        },
+        {
+          "id": "15851231",
+          "identifier": "3RIMG_15JUL2025_2315_L2B_CMK_V01R00.h5"
+        }
+      ]
+    },
+    "monsoon_rain_rate": {
+      "dataset_id": "3RIMG_L2B_HEM",
+      "date": "2025-07-15",
+      "count": 12,
+      "sample": [
+        {
+          "id": "15851307",
+          "identifier": "3RIMG_15JUL2025_2345_L2B_HEM_V01R00.h5"
+        },
+        {
+          "id": "15851217",
+          "identifier": "3RIMG_15JUL2025_2315_L2B_HEM_V01R00.h5"
+        }
+      ]
+    },
+    "winter_fog": {
+      "dataset_id": "3RIMG_L2B_FOG",
+      "error": "500 Server Error: Internal Server Error for url: https://mosdac.gov.in/apios/datasets.json?datasetId=3RIMG_L2B_FOG&startTime=2025-01-15&endTime=2025-01-15&count=12"
+    },
+    "monsoon_l1c": {
+      "dataset_id": "3RIMG_L1C_ASIA_MER",
+      "date": "2025-07-15",
+      "count": 12,
+      "sample": [
+        {
+          "id": "15851301",
+          "identifier": "3RIMG_15JUL2025_2345_L1C_ASIA_MER_V01R00.h5"
+        },
+        {
+          "id": "15851221",
+          "identifier": "3RIMG_15JUL2025_2315_L1C_ASIA_MER_V01R00.h5"
+        }
+      ]
+    }
+  }
+}

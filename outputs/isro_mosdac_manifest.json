@@ -1,0 +1,16 @@
+{
+  "monsoon_cmk": {
+    "dataset_id": "3RIMG_L2B_CMK",
+    "id": "15851011",
+    "identifier": "3RIMG_15JUL2025_2215_L2B_CMK_V01R00.h5",
+    "size_mb": 9.63,
+    "path": "data/isro/mosdac/monsoon_cmk__3RIMG_15JUL2025_2215_L2B_CMK_V01R00.h5"
+  },
+  "monsoon_hem": {
+    "dataset_id": "3RIMG_L2B_HEM",
+    "id": "15850997",
+    "identifier": "3RIMG_15JUL2025_2215_L2B_HEM_V01R00.h5",
+    "size_mb": 10.62,
+    "path": "data/isro/mosdac/monsoon_hem__3RIMG_15JUL2025_2215_L2B_HEM_V01R00.h5"
+  }
+}
