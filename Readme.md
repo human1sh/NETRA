@@ -1,5 +1,7 @@
 # NETRA
 
+[![CI](https://github.com/human1sh/NETRA/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/NETRA/actions/workflows/ci.yml)
+
 **N**etwork **E**valuation for **T**errain-aware **R**adar & **O**ptical **A**rray Siting  
 *(Unclassified reference implementation motivated by **iDEX DISC-X PS 59 — Defence Space Agency**)*
 
@@ -74,7 +76,7 @@ ctest --test-dir cpp/build --output-on-failure
 ruff check .
 pytest -v
 
-# 3. Run full pipeline (downloads public Copernicus GLO-30 COG tiles; add --synthetic-only to run offline)
+# 3. Run full pipeline (uses ISRO CartoDEM 30 m + INSAT-3DR; add --synthetic-only to run offline)
 python3 main.py
 ```
 
@@ -89,7 +91,7 @@ NETRA/
 ├── pyproject.toml          # Packaging, ruff & pytest config
 ├── configs/config.yaml     # AOIs, generic sensor & seasonal parameters
 ├── src/netra/
-│   ├── dem.py              # Copernicus GLO-30 loader, synthetic regimes & clutter proxy
+│   ├── dem.py              # ISRO CartoDEM 30 m loader, synthetic regimes & clutter proxy
 │   ├── atmosphere.py       # ITU-R P.838, Koschmieder visibility & solar glare
 │   ├── propagation.py      # O(R²) octant DP radar & LWIR EO-IR forward models
 │   ├── optimizer.py        # Random, highest-peak & greedy submodular + 1-swap + SA
