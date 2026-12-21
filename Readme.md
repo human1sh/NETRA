@@ -43,6 +43,14 @@ Evaluated across two contrasting Indian terrain regimes using **real downloaded 
 
 *Target `< 50 ms` on single-core CPU achieved with >2× margin (`23.72 ms`) and parity 40× tighter than `1e-4`.*
 
+### Independent `GDAL gdal_viewshed` Cross-Check, Exact Optimality & GeoJSON Export
+Verified via `python3 scripts/verify_gdal_geojson_optimality.py` (`outputs/metrics_v3_verification.json`, `outputs/netra_siting.geojson`):
+
+| AOI (`isro_cartodem_30m`) | `gdal_viewshed` IoU | F1 | Pixel Accuracy | Greedy vs Exact Global Opt (`C(12,2)`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`ladakh_ridge`** | **`0.9757`** | **`0.9877`** | **`99.65%`** | **`100.00%`** (`0.000%` gap) |
+| **`arunachal_valley`** | **`0.9893`** | **`0.9946`** | **`99.64%`** | **`100.00%`** (`0.000%` gap) |
+
 ---
 
 ## 3. Physics & Optimization Architecture
