@@ -18,8 +18,8 @@ from typing import Any
 
 import numpy as np
 import rasterio
-from rasterio.windows import from_bounds
 import yaml
+from rasterio.windows import from_bounds
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -94,7 +94,7 @@ def main() -> None:
         # Class distribution of real WorldCover on the planning grid
         vals, cnts = np.unique(t_real.landcover_code, return_counts=True)
         tot = int(cnts.sum())
-        dist = {WC_NAMES.get(int(v), str(int(v))): round(100.0 * int(c) / tot, 2) for v, c in zip(vals, cnts)}
+        dist = {WC_NAMES.get(int(v), str(int(v))): round(100.0 * int(c) / tot, 2) for v, c in zip(vals, cnts, strict=True)}
 
         row = {
             "source_real": t_real.source,

@@ -31,7 +31,6 @@ from netra.optimizer import (  # noqa: E402
 )
 from netra.propagation import EOIRParams, RadarParams  # noqa: E402
 
-
 EXTRA_AOIS = {
     "vizag_coast": {
         "label": "Visakhapatnam Coastal Hills",
@@ -75,7 +74,6 @@ def main() -> None:
     cov_thr = float(cfg["project"]["coverage_threshold"])
     max_slope = float(opt_cfg.get("max_deployable_slope_deg", 25.0))
     min_sep = float(opt_cfg.get("min_site_separation_m", 1800.0))
-    dm_w = float(opt_cfg.get("dual_modal_weight", 0.15))
     atm_cfg = cfg["atmosphere"]
     cache_dir = ROOT / "data" / "cache"
 

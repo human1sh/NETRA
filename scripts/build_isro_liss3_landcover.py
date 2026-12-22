@@ -17,9 +17,9 @@ from typing import Any
 
 import numpy as np
 import rasterio
+import yaml
 from rasterio.transform import from_bounds
 from rasterio.warp import Resampling, reproject, transform_bounds
-import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -90,7 +90,7 @@ def build_isro_lc(aoi_name: str, scene_dir: Path, lat_c: float, lon_c: float, si
 
     vals, cnts = np.unique(lc[valid], return_counts=True)
     tot = int(cnts.sum())
-    dist = {NAMES.get(int(v), str(int(v))): round(100.0 * int(c) / max(tot, 1), 2) for v, c in zip(vals, cnts)}
+    dist = {NAMES.get(int(v), str(int(v))): round(100.0 * int(c) / max(tot, 1), 2) for v, c in zip(vals, cnts, strict=True)}
     return {
         "scene_id": list(scene_dir.rglob("BAND2.tif"))[0].parent.name,
         "valid_pct": round(100.0 * float(valid.mean()), 2),
