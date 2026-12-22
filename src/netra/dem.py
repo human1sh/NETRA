@@ -330,11 +330,17 @@ def load_aoi_tile(
                 lc[norm_h > 0.72] = 70
                 lc[norm_h < 0.24] = 30
 
-    if landcover_tif is not None:
-        ext_lc = load_landcover_tif(landcover_tif, lat_c, lon_c, size_m, shape)
+    auto_wc = None
+    if landcover_tif is None and cache_dir is not None:
+        cand = cache_dir.parent / "worldcover" / f"{aoi_name}_worldcover_10m.tif"
+        if cand.exists():
+            auto_wc = cand
+    eff_lc_tif = landcover_tif if landcover_tif is not None else auto_wc
+    if eff_lc_tif is not None:
+        ext_lc = load_landcover_tif(eff_lc_tif, lat_c, lon_c, size_m, shape)
         if ext_lc is not None:
             lc = ext_lc
-            source = f"{source}+real_landcover"
+            source = f"{source}+worldcover10m" if auto_wc is not None else f"{source}+real_landcover"
 
     clutter_db = landcover_to_clutter_db(lc)
 
