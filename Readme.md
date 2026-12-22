@@ -62,7 +62,10 @@ Saved to `outputs/greedy_ablation.json`.
 
 - **Dead-zone-below-crest verified:** On real Arunachal dendritic gorges, `NETRA` delivers **`23.8%`** vs **`8.5%`** highest-peak (**`2.8×` peak**, **`16.8%`** blind-zone drop); in Ladakh, **`47.5%`** vs **`18.9%`** peak (**`2.5×` peak**, **`35.3%`** blind-zone drop).
 - **Redundancy & dual-modal custody:** Adding the track-confirmation objective (`0.15 · E[P_radar · P_eoir]`) delivers **`25.0%`** redundant (`≥ 2` sensor) coverage and **`2.6%`** dual-modal overlap in Ladakh.
-- **Real ISRO `INSAT-3DR` monsoon measurements (`15 Jul 2025 22:15 UTC`):** Extracted from downloaded `MOSDAC` HDF5 granules (`3RIMG_L2B_CMK` / `HEM`) — **`88.7%` cloudy / `0.0 mm/hr`** over Ladakh (`n = 1,034`) and **`96.4%` cloudy / `max 2.92 mm/hr`** over Arunachal (`n = 1,102`).
+- **Real ISRO `INSAT-3DR` multi-date monsoon cloud climatology (`scripts/fetch_insat3dr_climatology.py` → `outputs/insat3dr_multidate_climatology.json`):** Extracted from 5 `SAC MOSDAC` HDF5 granules (`3RIMG_L2B_CMK`, `23:45 UTC`, `01–20 Jul 2025`):
+  - **`ladakh_ridge` (`n = 786 px/date`):** `mean = 18.0%`, `P50 = 13.7%`, `P90 = 35.0%` (`min–max: 0.1%–48.4%`) — per-date: `01 Jul 15.0%`, `05 Jul 13.0%`, `10 Jul 0.1%`, `15 Jul 13.7%`, `20 Jul 48.4%`.
+  - **`arunachal_valley` (`n = 846 px/date`):** `mean = 15.5%`, `P50 = 2.6%`, `P90 = 39.6%` (`min–max: 0.0%–48.0%`) — per-date: `01 Jul 0.0%`, `05 Jul 0.0%`, `10 Jul 27.1%`, `15 Jul 2.6%`, `20 Jul 48.0%`.
+  - *(Replaces the earlier single `15 Jul 2025 22:15 UTC` snapshot which measured `88.7%` Ladakh / `96.4%` Arunachal cloud cover and `max 2.92 mm/hr` rain in Arunachal; 5 nocturnal `23:45 UTC` granules still omit daytime convective peaks and full seasonal cycles.)*
 - **Uncertainty honesty:** Monte Carlo evaluation (`N = 40`) injects `±7.5 m` CartoDEM vertical RMSE (`σ_z`) and `±15%` weather jitter; `NETRA` bands stay strictly separated above `Highest-Peak` (`46.2–47.7%` vs `17.3–19.9%` in Ladakh; `21.2–25.4%` vs `7.9–8.8%` in Arunachal).
 
 ### Compiled C++17 Single-Core Engine (`O(R²)` Octant Radial Horizon-Slope DP)

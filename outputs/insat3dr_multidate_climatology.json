@@ -1,0 +1,89 @@
+{
+  "dates": [
+    "2025-07-01",
+    "2025-07-05",
+    "2025-07-10",
+    "2025-07-15",
+    "2025-07-20"
+  ],
+  "per_date": [
+    {
+      "date": "2025-07-01",
+      "identifier": "3RIMG_01JUL2025_2345_L2B_CMK_V01R00.h5",
+      "ladakh_ridge": {
+        "cloud_pct": 15.01,
+        "n_px": 786
+      },
+      "arunachal_valley": {
+        "cloud_pct": 0.0,
+        "n_px": 846
+      }
+    },
+    {
+      "date": "2025-07-05",
+      "identifier": "3RIMG_05JUL2025_2345_L2B_CMK_V01R00.h5",
+      "ladakh_ridge": {
+        "cloud_pct": 12.98,
+        "n_px": 786
+      },
+      "arunachal_valley": {
+        "cloud_pct": 0.0,
+        "n_px": 846
+      }
+    },
+    {
+      "date": "2025-07-10",
+      "identifier": "3RIMG_10JUL2025_2345_L2B_CMK_V01R00.h5",
+      "ladakh_ridge": {
+        "cloud_pct": 0.13,
+        "n_px": 786
+      },
+      "arunachal_valley": {
+        "cloud_pct": 27.07,
+        "n_px": 846
+      }
+    },
+    {
+      "date": "2025-07-15",
+      "identifier": "3RIMG_15JUL2025_2345_L2B_CMK_V01R00.h5",
+      "ladakh_ridge": {
+        "cloud_pct": 13.74,
+        "n_px": 786
+      },
+      "arunachal_valley": {
+        "cloud_pct": 2.6,
+        "n_px": 846
+      }
+    },
+    {
+      "date": "2025-07-20",
+      "identifier": "3RIMG_20JUL2025_2345_L2B_CMK_V01R00.h5",
+      "ladakh_ridge": {
+        "cloud_pct": 48.35,
+        "n_px": 786
+      },
+      "arunachal_valley": {
+        "cloud_pct": 47.99,
+        "n_px": 846
+      }
+    }
+  ],
+  "summary": {
+    "ladakh_ridge": {
+      "n_dates": 5,
+      "cloud_pct_mean": 18.0,
+      "cloud_pct_p50": 13.7,
+      "cloud_pct_p90": 35.0,
+      "cloud_pct_min": 0.1,
+      "cloud_pct_max": 48.4
+    },
+    "arunachal_valley": {
+      "n_dates": 5,
+      "cloud_pct_mean": 15.5,
+      "cloud_pct_p50": 2.6,
+      "cloud_pct_p90": 39.6,
+      "cloud_pct_min": 0.0,
+      "cloud_pct_max": 48.0
+    }
+  }
+}
