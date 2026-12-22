@@ -1,0 +1,134 @@
+{
+  "ladakh_ridge": {
+    "source_real": "isro_cartodem_30m+real_landcover",
+    "worldcover_tif": "data/worldcover/ladakh_ridge_worldcover_10m.tif",
+    "worldcover_distribution_pct": {
+      "tree": 0.1,
+      "grass": 10.65,
+      "crop": 0.61,
+      "built": 0.84,
+      "bare": 78.74,
+      "snow": 1.13,
+      "water": 0.38,
+      "wetland": 0.0,
+      "moss": 7.55
+    },
+    "mean_clutter_db_elev_proxy": 0.79,
+    "mean_clutter_db_worldcover": 0.72,
+    "coverage_elev_proxy_pct": 47.55,
+    "coverage_worldcover_pct": 47.17,
+    "coverage_delta_pp": -0.37,
+    "sites_total": 4,
+    "sites_unchanged": 4,
+    "sites_changed": 0,
+    "sites_elev_proxy": [
+      [
+        "radar",
+        146,
+        46
+      ],
+      [
+        "radar",
+        186,
+        76
+      ],
+      [
+        "eoir",
+        36,
+        36
+      ],
+      [
+        "eoir",
+        76,
+        46
+      ]
+    ],
+    "sites_worldcover": [
+      [
+        "radar",
+        146,
+        46
+      ],
+      [
+        "radar",
+        186,
+        76
+      ],
+      [
+        "eoir",
+        36,
+        36
+      ],
+      [
+        "eoir",
+        76,
+        46
+      ]
+    ]
+  },
+  "arunachal_valley": {
+    "source_real": "isro_cartodem_30m+real_landcover",
+    "worldcover_tif": "data/worldcover/arunachal_valley_worldcover_10m.tif",
+    "worldcover_distribution_pct": {
+      "tree": 90.48,
+      "shrub": 0.01,
+      "grass": 1.84,
+      "crop": 5.66,
+      "built": 0.16,
+      "bare": 0.68,
+      "water": 1.18
+    },
+    "mean_clutter_db_elev_proxy": 4.15,
+    "mean_clutter_db_worldcover": 5.08,
+    "coverage_elev_proxy_pct": 23.84,
+    "coverage_worldcover_pct": 25.02,
+    "coverage_delta_pp": 1.19,
+    "sites_total": 4,
+    "sites_unchanged": 2,
+    "sites_changed": 2,
+    "sites_elev_proxy": [
+      [
+        "radar",
+        146,
+        126
+      ],
+      [
+        "radar",
+        16,
+        136
+      ],
+      [
+        "eoir",
+        86,
+        156
+      ],
+      [
+        "eoir",
+        156,
+        66
+      ]
+    ],
+    "sites_worldcover": [
+      [
+        "radar",
+        186,
+        146
+      ],
+      [
+        "radar",
+        16,
+        136
+      ],
+      [
+        "eoir",
+        86,
+        156
+      ],
+      [
+        "eoir",
+        176,
+        56
+      ]
+    ]
+  }
+}
