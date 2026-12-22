@@ -5,7 +5,7 @@
 **N**etwork **E**valuation for **T**errain-aware **R**adar & **O**ptical **A**rray Siting  
 *(Unclassified reference implementation motivated by **iDEX DISC-X PS 59 — Defence Space Agency**)*
 
-> **Unclassified Sovereign-Data Notice:** Terrain and weather use **ISRO data** (`Cartosat-1 CartoDEM 30 m` from NRSC Bhoonidhi + `INSAT-3DR` `CMK`/`HEM` from SAC MOSDAC); **land cover / clutter classes are currently generated from elevation thresholds** (`src/netra/dem.py`). Uses generic parameterized radar/LWIR EO-IR envelopes and public atmospheric attenuation priors (`ITU-R P.838`, Koschmieder visibility). Zero non-ISRO satellite DEMs, no classified weapon specs or operational coordinates.
+> **Unclassified Sovereign-Data Notice:** **100% ISRO data stack** — Terrain (`Cartosat-1 CartoDEM 30 m`, NRSC Bhoonidhi), Weather (`INSAT-3DR` `CMK`/`HEM`, SAC MOSDAC), and **slope-masked, shadow-corrected Land Cover (`ResourceSat-2A LISS-3 L2`, NRSC Bhoonidhi, `100.0%` valid AOI overlap)**. Uses generic parameterized radar/LWIR EO-IR envelopes and public atmospheric attenuation priors (`ITU-R P.838`, Koschmieder visibility). Zero non-ISRO satellite data in the default stack, no classified weapon specs or operational coordinates.
 
 ---
 
@@ -34,7 +34,14 @@ Saved to `outputs/greedy_ablation.json`.
 - **1-page siting briefs generated:** `outputs/siting_brief_ladakh_ridge.md`, `outputs/siting_brief_arunachal_valley.md` (`scripts/eval_optimizer_stress.py` → `outputs/optimizer_stress_test.json`).
 
 - **Honest takeaway:** On both real CartoDEM AOIs, **plain submodular greedy achieves the exact same coverage** as greedy + 1-swap + simulated annealing (`+0.00 pp` incremental gain). Exact global optimality (`100.0%`) was only verified on `C(12, 2)` subsets.
-- **Real `ESA WorldCover 10 m` Land-Cover Delta (`scripts/eval_real_landcover_delta.py` → `outputs/real_landcover_delta.json`):** Running `30×30 km` public **ESA WorldCover 10 m (2021 v200)** GeoTIFF crops through `--landcover-tif` (zero winter-shadow-as-water error):
+- **100% ISRO Sovereign `ResourceSat-2A LISS-3 L2` Land Cover (`scripts/build_isro_liss3_landcover.py` → `outputs/isro_100pct_landcover_comparison.json`):** Using exact centered Dec 2026 scenes (`100.0%` valid overlap) with **CartoDEM slope-masked water gate (`slope < 5°`)** eliminated winter shadow-as-water misclassification (`22.7% → 2.65%` Ladakh, `46.9% → 0.00%` Arunachal):
+
+| AOI (`100%` ISRO stack) | `LISS-3` Scene ID | Coverage (ISRO vs `WC 10 m`) | Mean Clutter (ISRO vs `WC`) | Sites Matching `WC` |
+| :--- | :--- | :---: | :---: | :---: |
+| **`ladakh_ridge`** | `RA312DEC2026051961009500046PSANSTUC00GTDF` | **`47.14%`** vs `47.17%` | `0.44` vs `0.72 dB` | `0 / 4` *(Dec snow `60.4%`)* |
+| **`arunachal_valley`** | `RA301DEC2026051804011200052PSANSTUC00GTDF` | **`25.25%`** vs `25.02%` | `4.52` vs `5.08 dB` | **`4 / 4`** *(tree `79.4%`)* |
+
+- **Independent `ESA WorldCover 10 m` Cross-Check (`scripts/eval_real_landcover_delta.py` → `outputs/real_landcover_delta.json`):**
 
 | AOI (`isro_cartodem_30m` + real WorldCover) | Mean Clutter (elev → **real WC**) | Coverage (elev → **real WC**) | Sites Changed | Dominant Real Classes |
 | :--- | :---: | :---: | :---: | :--- |

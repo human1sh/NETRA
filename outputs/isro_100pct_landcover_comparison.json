@@ -1,0 +1,38 @@
+{
+  "ladakh_ridge": {
+    "isro_scene_id": "RA312DEC2026051961009500046PSANSTUC00GTDF",
+    "valid_overlap_pct": 100.0,
+    "ndvi_median": 0.087,
+    "isro_distribution_pct": {
+      "shrub": 0.12,
+      "grass": 7.05,
+      "bare": 29.8,
+      "snow": 60.38,
+      "water": 2.65
+    },
+    "mean_clutter_db_isro": 0.44,
+    "mean_clutter_db_wc": 0.72,
+    "clutter_corr_vs_wc": 0.116,
+    "coverage_isro_100pct": 47.14,
+    "coverage_wc_pct": 47.17,
+    "sites_matching_wc": "0/4"
+  },
+  "arunachal_valley": {
+    "isro_scene_id": "RA301DEC2026051804011200052PSANSTUC00GTDF",
+    "valid_overlap_pct": 100.0,
+    "ndvi_median": 0.723,
+    "isro_distribution_pct": {
+      "tree": 79.39,
+      "shrub": 3.19,
+      "grass": 0.42,
+      "bare": 0.03,
+      "snow": 16.97
+    },
+    "mean_clutter_db_isro": 4.52,
+    "mean_clutter_db_wc": 5.08,
+    "clutter_corr_vs_wc": 0.054,
+    "coverage_isro_100pct": 25.25,
+    "coverage_wc_pct": 25.02,
+    "sites_matching_wc": "4/4"
+  }
+}
