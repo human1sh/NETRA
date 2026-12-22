@@ -133,6 +133,9 @@ def main() -> None:
     parser.add_argument("--n-eoir", type=int, default=None, help="Override EO-IR count from config")
     parser.add_argument("--mast-height-m", type=float, default=None, help="Override radar/EO-IR mast height (m)")
     parser.add_argument("--landcover-tif", type=Path, default=None, help="Optional real land-cover GeoTIFF (e.g. WorldCover / calibrated LISS-3)")
+    parser.add_argument("--lat", type=float, default=None, help="Optional custom center latitude (deg) for arbitrary-area siting")
+    parser.add_argument("--lon", type=float, default=None, help="Optional custom center longitude (deg) for arbitrary-area siting")
+    parser.add_argument("--size-km", type=float, default=None, help="Optional custom square AOI width in km")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -155,7 +158,16 @@ def main() -> None:
     eoir_params = EOIRParams.from_config(cfg["sensors"]["eoir"])
     n_radar = int(args.n_radar) if args.n_radar is not None else int(cfg["sensors"]["radar"]["count"])
     n_eoir = int(args.n_eoir) if args.n_eoir is not None else int(cfg["sensors"]["eoir"]["count"])
-    if args.aoi is not None:
+    if args.size_km is not None:
+        size_m = float(args.size_km) * 1000.0
+    if args.lat is not None and args.lon is not None:
+        base_aoi = args.aoi or next(iter(cfg["aois"]))
+        custom = dict(cfg["aois"].get(base_aoi, next(iter(cfg["aois"].values()))))
+        custom["lat_center"] = float(args.lat)
+        custom["lon_center"] = float(args.lon)
+        custom["label"] = f"Custom ({args.lat:.3f}, {args.lon:.3f})"
+        cfg["aois"] = {"custom_aoi": custom}
+    elif args.aoi is not None:
         if args.aoi not in cfg["aois"]:
             raise SystemExit(f"Unknown AOI '{args.aoi}'; choose from {list(cfg['aois'].keys())}")
         cfg["aois"] = {args.aoi: cfg["aois"][args.aoi]}
