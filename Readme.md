@@ -67,7 +67,7 @@ Verified via `python3 scripts/verify_gdal_geojson_optimality.py` (`outputs/metri
 
 - **Radar (`K = 2` sites, X-band `9.4 GHz`):** Effective Earth radius `R_eff = (4/3) · R_earth`, `O(R²)` octant radial horizon-slope DP LOS, `R⁻⁴` SNR budget, two-way `ITU-R P.838` rain attenuation, grazing-angle & first Fresnel zone clearance penalties, clutter attenuation proxy → logistic `P_d(x, y)`.
 - **EO-IR (`M = 2` sites, LWIR thermal `8–12 µm`):** Straight-line geometric LOS viewshed, Koschmieder visibility extinction scaled for LWIR (`0.40×` visible `β`), partial cloud penetration factor (`0.50`), and solar azimuth/elevation glare-sector penalty.
-- **Joint Multi-Sensor Array:** `P_joint(x, y) = 1 − Π_i (1 − P_{d,i}(x, y))`, optimized via **greedy submodular maximization + 1-swap local search + simulated annealing**.
+- **Joint Multi-Sensor Array:** `P_joint(x, y) = 1 − Π_i (1 − P_{d,i}(x, y))`, optimized via **plain greedy submodular maximization** *(optional 1-swap local search + simulated annealing hooks are available in code for larger `k`/tighter constraints, but add `+0.00 pp` on both current AOIs)*.
 - **ISRO Sovereign Data Integration (`src/netra/isro_ingest.py`):** Authenticated STAC/API clients for **NRSC Bhoonidhi** (`CartoSat-1_PAN_CartoDEM_30m`, `ResourceSat-2A_LISS3_L2`, `EOS-04_SAR-MRS_L2B` — verified online for both AOIs) and **SAC MOSDAC** (`INSAT-3DR` `3RIMG_L2B_CMK`, `3RIMG_L2B_HEM`, `3RIMG_L1C_ASIA_MER`). Credentials are read from local `.env` (strictly gitignored).
 
 ---
