@@ -1,0 +1,28 @@
+{
+  "vizag_coast": {
+    "source": "isro_cartodem_30m",
+    "cartodem_id": "P5_PAN_CD_N17_000_E083_000_30m",
+    "season": "monsoon_degraded",
+    "elev_min_m": 0.0,
+    "elev_max_m": 446.9,
+    "n_candidates": 357,
+    "random_mean_cov_pct": 35.19,
+    "highest_peak_cov_pct": 41.66,
+    "plain_greedy_cov_pct": 58.05,
+    "full_netra_cov_pct": 59.71,
+    "gain_swap_sa_pp": 1.66
+  },
+  "jaisalmer_desert": {
+    "source": "isro_cartodem_30m",
+    "cartodem_id": "P5_PAN_CD_N27_000_E071_000_30m",
+    "season": "clear_p50",
+    "elev_min_m": 87.3,
+    "elev_max_m": 159.2,
+    "n_candidates": 361,
+    "random_mean_cov_pct": 81.22,
+    "highest_peak_cov_pct": 82.41,
+    "plain_greedy_cov_pct": 96.9,
+    "full_netra_cov_pct": 97.9,
+    "gain_swap_sa_pp": 1.0
+  }
+}

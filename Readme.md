@@ -155,3 +155,9 @@ NETRA/
 ## 7. License
 
 MIT License — unclassified public-data reference simulator.
+
+---
+
+## What a Hiring Team Can Reuse Tomorrow
+- **Native Engine:** `cpp/` (`netra_cpp`, `O(R²)` octant horizon-slope DP: `24.03 ms` full `1000×1000` tile, `0.93 ms` planning grid, max `|ΔP_d| = 1.58e-06`).
+- **Verified Benchmarks & Exports:** `outputs/greedy_ablation.json` (steep canyons: plain greedy matches 1-swap + SA), **`outputs/extra_aois_eval.json`** (**4-regime generalization on real ISRO `CartoDEM 30 m`:** coastal `vizag_coast` `[0.0, 446.9] m` `rand=35.19% / peak=41.66% / greedy=58.05% / full=59.71%` **`+1.66 pp`** over greedy; desert `jaisalmer_desert` `[87.3, 159.2] m` `rand=81.22% / peak=82.41% / greedy=96.90% / full=97.90%` **`+1.00 pp`** over greedy), `outputs/real_landcover_delta.json`, `outputs/insat3dr_multidate_climatology.json`, GeoJSON exports, `Dockerfile`, and CI.
