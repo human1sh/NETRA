@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "name": "NETRA_Sovereign_ISRO_Siting",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.58542,
+          34.770695
+        ]
+      },
+      "properties": {
+        "aoi": "ladakh_ridge",
+        "dem_source": "ISRO Cartosat-1 CartoDEM 30 m",
+        "elevation_m": 5150.4,
+        "gdal_viewshed_iou": 0.9757,
+        "gdal_viewshed_f1": 0.9877,
+        "greedy_vs_exact_opt_pct": 100.0,
+        "netra_optimized_coverage_p90": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.159858,
+          27.625961
+        ]
+      },
+      "properties": {
+        "aoi": "arunachal_valley",
+        "dem_source": "ISRO Cartosat-1 CartoDEM 30 m",
+        "elevation_m": 1607.8,
+        "gdal_viewshed_iou": 0.9893,
+        "gdal_viewshed_f1": 0.9946,
+        "greedy_vs_exact_opt_pct": 100.0,
+        "netra_optimized_coverage_p90": null
+      }
+    }
+  ]
+}

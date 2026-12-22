@@ -1,0 +1,82 @@
+{
+  "verification_suite": "NETRA GDAL gdal_viewshed + Exact Optimality + GeoJSON Export",
+  "gdal_viewshed_crosscheck": {
+    "ladakh_ridge": {
+      "tile": "P5_PAN_CD_N34_000_E077_000_DEM_30m.tif",
+      "observer_rc": [
+        75,
+        107
+      ],
+      "elev_range_m": [
+        3124.7,
+        5678.9
+      ],
+      "gdal_visible_pct": 14.18,
+      "netra_visible_pct": 13.95,
+      "iou": 0.9757,
+      "precision": 0.9957,
+      "recall": 0.9798,
+      "f1": 0.9877,
+      "pixel_accuracy": 0.9965,
+      "tp": 2768,
+      "fp": 12,
+      "fn": 57
+    },
+    "arunachal_valley": {
+      "tile": "P5_PAN_CD_N27_000_E094_000_DEM_30m.tif",
+      "observer_rc": [
+        96,
+        75
+      ],
+      "elev_range_m": [
+        112.8,
+        2223.8
+      ],
+      "gdal_visible_pct": 33.29,
+      "netra_visible_pct": 32.98,
+      "iou": 0.9893,
+      "precision": 0.9994,
+      "recall": 0.9899,
+      "f1": 0.9946,
+      "pixel_accuracy": 0.9964,
+      "tp": 6568,
+      "fp": 4,
+      "fn": 67
+    }
+  },
+  "exact_optimality_check": {
+    "ladakh_ridge": {
+      "n_candidates": 12,
+      "k_sites": 2,
+      "exact_global_opt_cov": 0.2953,
+      "greedy_cov": 0.2953,
+      "optimality_pct": 100.0,
+      "gap_pct_pts": 0.0,
+      "exact_indices": [
+        6,
+        10
+      ],
+      "greedy_indices": [
+        6,
+        10
+      ]
+    },
+    "arunachal_valley": {
+      "n_candidates": 12,
+      "k_sites": 2,
+      "exact_global_opt_cov": 0.2498,
+      "greedy_cov": 0.2498,
+      "optimality_pct": 100.0,
+      "gap_pct_pts": 0.0,
+      "exact_indices": [
+        8,
+        10
+      ],
+      "greedy_indices": [
+        10,
+        8
+      ]
+    }
+  },
+  "geojson_export": "outputs/netra_siting.geojson"
+}
