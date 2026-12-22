@@ -84,7 +84,7 @@ def main() -> None:
             "",
             "## Assumptions & What This Does Not Show",
             "- Land cover/clutter defaults to elevation-threshold proxy until calibrated reflectance/WorldCover raster is passed via `--landcover-tif`.",
-            "- Weather uses a staged `INSAT-3DR` snapshot (`15 Jul 2025`), not multi-year climatology.",
+            "- Weather uses a 5-date nocturnal `INSAT-3DR` sample (`01–20 Jul 2025, 23:45 UTC`), not full-year climatology.",
             "- Sensor parameters use generic unclassified radar/LWIR envelopes (no restricted system specs).",
             "",
         ])

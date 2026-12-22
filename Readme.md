@@ -51,7 +51,6 @@ Saved to `outputs/greedy_ablation.json`.
 | **`arunachal_valley`** | `4.15` → **`5.08 dB`** (`+0.93 dB`) | `23.84%` → **`25.02%`** (`+1.19 pp`) | **`2 / 4`** | `tree 90.5%`, `crop 5.7%`, `grass 1.8%`, `water 1.2%` |
 
   - **Takeaway:** In barren Ladakh, terrain dominates (`0/4` sites move); in forested Arunachal (`90.5%` tree cover), real canopy clutter shifts **2 of 4 chosen sites**!
-- **Real ISRO `ResourceSat-2A LISS-3 L2` scenes downloaded (`scripts/extract_liss3_landcover.py` → `outputs/liss3_landcover_stats.json`):** Both scenes (`RA317DEC2026052032009600047PSANSTUC00GTDF` Ladakh, `17 Dec 2026`; `RA320DEC2026052074011100051PSANSTUC00GTDF` Arunachal, `20 Dec 2026`) are downloaded and extracted (4 bands: Green/Red/NIR/SWIR). *Caveats:* both footprints sit adjacent to (not centered on) the current CartoDEM tiles, and raw-DN `MNDWI` thresholds misclassify winter topographic shadow as water (`22.7%` Ladakh, `46.9%` Arunachal) — so **ESA WorldCover 10 m** is used for clean real clutter validation above.
 
 | AOI (`isro_cartodem_30m`) | Season (P90) | Random Mean | Highest-Peak | **NETRA Optimized** | **Blind-Zone Drop vs Peak** | Clear (P50) | MC P10–P90 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
