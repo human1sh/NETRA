@@ -41,6 +41,8 @@ Saved to `outputs/greedy_ablation.json`.
 | **`ladakh_ridge`** | `RA312DEC2026051961009500046PSANSTUC00GTDF` | **`47.14%`** vs `47.17%` | `0.44` vs `0.72 dB` | `0 / 4` *(Dec snow `60.4%`)* |
 | **`arunachal_valley`** | `RA301DEC2026051804011200052PSANSTUC00GTDF` | **`25.25%`** vs `25.02%` | `4.52` vs `5.08 dB` | **`4 / 4`** *(tree `79.4%`)* |
 
+  - *Pixel-level clutter note:* Pearson correlation vs annual 2021 `ESA WorldCover` is low (`r = 0.116` Ladakh, `0.054` Arunachal) because Dec 2026 winter snow differs from annual land cover and `LISS-3` is coarser (`24 m` vs `10 m`). Total coverage agrees within `0.03–0.23 pp`.
+
 - **Independent `ESA WorldCover 10 m` Cross-Check (`scripts/eval_real_landcover_delta.py` → `outputs/real_landcover_delta.json`):**
 
 | AOI (`isro_cartodem_30m` + real WorldCover) | Mean Clutter (elev → **real WC**) | Coverage (elev → **real WC**) | Sites Changed | Dominant Real Classes |
