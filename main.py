@@ -128,6 +128,11 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=ROOT / "configs" / "config.yaml")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "outputs")
     parser.add_argument("--synthetic-only", action="store_true", help="Skip real ISRO CartoDEM tiles and use synthetic fallback")
+    parser.add_argument("--aoi", type=str, default=None, help="Run only a single configured AOI (e.g. ladakh_ridge)")
+    parser.add_argument("--n-radar", type=int, default=None, help="Override radar count from config")
+    parser.add_argument("--n-eoir", type=int, default=None, help="Override EO-IR count from config")
+    parser.add_argument("--mast-height-m", type=float, default=None, help="Override radar/EO-IR mast height (m)")
+    parser.add_argument("--landcover-tif", type=Path, default=None, help="Optional real land-cover GeoTIFF (e.g. WorldCover / calibrated LISS-3)")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -143,10 +148,17 @@ def main() -> None:
     stride = int(grid_cfg["candidate_stride"])
     edge_margin = int(grid_cfg["edge_margin_cells"])
 
+    if args.mast_height_m is not None:
+        cfg["sensors"]["radar"]["mast_height_m"] = float(args.mast_height_m)
+        cfg["sensors"]["eoir"]["mast_height_m"] = float(args.mast_height_m)
     radar_params = RadarParams.from_config(cfg["sensors"]["radar"])
     eoir_params = EOIRParams.from_config(cfg["sensors"]["eoir"])
-    n_radar = int(cfg["sensors"]["radar"]["count"])
-    n_eoir = int(cfg["sensors"]["eoir"]["count"])
+    n_radar = int(args.n_radar) if args.n_radar is not None else int(cfg["sensors"]["radar"]["count"])
+    n_eoir = int(args.n_eoir) if args.n_eoir is not None else int(cfg["sensors"]["eoir"]["count"])
+    if args.aoi is not None:
+        if args.aoi not in cfg["aois"]:
+            raise SystemExit(f"Unknown AOI '{args.aoi}'; choose from {list(cfg['aois'].keys())}")
+        cfg["aois"] = {args.aoi: cfg["aois"][args.aoi]}
     opt_cfg = cfg["optimizer"]
     unc_cfg = cfg["uncertainty"]
     atm_cfg = cfg["atmosphere"]
@@ -172,6 +184,7 @@ def main() -> None:
             seed=seed,
             try_real_dem=not args.synthetic_only,
             cache_dir=cache_dir,
+            landcover_tif=args.landcover_tif,
         )
         tiles[aoi_name] = tile
         deg_name = str(aoi_cfg["default_season"])

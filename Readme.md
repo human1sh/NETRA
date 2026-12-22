@@ -97,6 +97,9 @@ pytest -v
 
 # 3. Run full pipeline (uses ISRO CartoDEM 30 m + INSAT-3DR; add --synthetic-only to run offline)
 python3 main.py
+
+# 4. User-driven siting CLI overrides (area, sensor counts, mast height, optional real land-cover GeoTIFF)
+python3 main.py --aoi ladakh_ridge --n-radar 3 --n-eoir 2 --mast-height-m 18.0 --landcover-tif path/to/landcover.tif
 ```
 
 ---

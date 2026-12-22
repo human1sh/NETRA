@@ -238,6 +238,42 @@ def try_fetch_copernicus_dem(
     return None
 
 
+def load_landcover_tif(
+    tif_path: Path,
+    lat_center: float,
+    lon_center: float,
+    size_m: float,
+    target_shape: tuple[int, int],
+) -> np.ndarray | None:
+    """Load an external real land-cover GeoTIFF (e.g., ESA WorldCover / calibrated LISS-3) onto the AOI grid."""
+    if not tif_path.exists():
+        return None
+    import rasterio
+    from rasterio.transform import from_bounds
+    from rasterio.warp import Resampling, reproject, transform_bounds
+
+    half_lat = (size_m * 0.5) / 111_320.0
+    half_lon = (size_m * 0.5) / (111_320.0 * max(float(np.cos(np.deg2rad(lat_center))), 0.2))
+    dst_wgs = (lon_center - half_lon, lat_center - half_lat, lon_center + half_lon, lat_center + half_lat)
+    h, w = target_shape
+    with rasterio.open(tif_path) as src:
+        dst_bounds = transform_bounds("EPSG:4326", src.crs, *dst_wgs)
+        dst_transform = from_bounds(*dst_bounds, w, h)
+        dst = np.zeros((h, w), dtype=np.uint8)
+        reproject(
+            source=rasterio.band(src, 1),
+            destination=dst,
+            src_transform=src.transform,
+            src_crs=src.crs,
+            dst_transform=dst_transform,
+            dst_crs=src.crs,
+            resampling=Resampling.nearest,
+        )
+    if np.count_nonzero(dst) == 0:
+        return None
+    return dst
+
+
 def load_aoi_tile(
     aoi_name: str,
     aoi_cfg: dict[str, Any],
@@ -246,6 +282,7 @@ def load_aoi_tile(
     seed: int = 42,
     try_real_dem: bool = True,
     cache_dir: Path | None = None,
+    landcover_tif: Path | None = None,
 ) -> TerrainTile:
     """Load an operational AOI tile (real Copernicus GLO-30 if available, else synthetic)."""
     n = int(round(size_m / resolution_m))
@@ -292,6 +329,12 @@ def load_aoi_tile(
                 lc = np.full(shape, 60, dtype=np.uint8)
                 lc[norm_h > 0.72] = 70
                 lc[norm_h < 0.24] = 30
+
+    if landcover_tif is not None:
+        ext_lc = load_landcover_tif(landcover_tif, lat_c, lon_c, size_m, shape)
+        if ext_lc is not None:
+            lc = ext_lc
+            source = f"{source}+real_landcover"
 
     clutter_db = landcover_to_clutter_db(lc)
 
