@@ -333,14 +333,14 @@ def load_aoi_tile(
     auto_lc = None
     auto_tag = ""
     if landcover_tif is None and cache_dir is not None:
-        isro_cand = cache_dir.parent / "isro" / "liss3_centered" / f"{aoi_name}_isro_landcover.tif"
         wc_cand = cache_dir.parent / "worldcover" / f"{aoi_name}_worldcover_10m.tif"
-        if isro_cand.exists():
-            auto_lc = isro_cand
-            auto_tag = "isro_liss3_l2"
-        elif wc_cand.exists():
+        isro_cand = cache_dir.parent / "isro" / "liss3_centered" / f"{aoi_name}_isro_landcover.tif"
+        if wc_cand.exists():
             auto_lc = wc_cand
             auto_tag = "worldcover10m"
+        elif isro_cand.exists():
+            auto_lc = isro_cand
+            auto_tag = "isro_liss3_l2"
     eff_lc_tif = landcover_tif if landcover_tif is not None else auto_lc
     if eff_lc_tif is not None:
         ext_lc = load_landcover_tif(eff_lc_tif, lat_c, lon_c, size_m, shape)
