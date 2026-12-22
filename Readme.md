@@ -29,7 +29,8 @@ Saved to `outputs/greedy_ablation.json`.
 | **`ladakh_ridge`** | `20.00%` | `18.90%` | **`47.55%`** | `47.55%` | `47.55%` | **`+0.00 pp` / `+0.00 pp`** |
 | **`arunachal_valley`** | `7.45%` | `8.51%` | **`23.84%`** | `23.84%` | `23.84%` | **`+0.00 pp` / `+0.00 pp`** |
 
-- **Honest takeaway:** On both real CartoDEM AOIs, **plain submodular greedy achieves the exact same coverage** as greedy + 1-swap + simulated annealing (`+0.00 pp` incremental gain). Exact global optimality (`100.0%`) was only verified on `C(12, 2)` subsets; real land-cover raster ingestion (instead of elevation-derived clutter) and arbitrary user-AOI CLI remain open.
+- **Honest takeaway:** On both real CartoDEM AOIs, **plain submodular greedy achieves the exact same coverage** as greedy + 1-swap + simulated annealing (`+0.00 pp` incremental gain). Exact global optimality (`100.0%`) was only verified on `C(12, 2)` subsets.
+- **Real ISRO `ResourceSat-2A LISS-3 L2` scenes downloaded (`scripts/extract_liss3_landcover.py` → `outputs/liss3_landcover_stats.json`):** Both scenes (`RA317DEC2026052032009600047PSANSTUC00GTDF` Ladakh, `17 Dec 2026`; `RA320DEC2026052074011100051PSANSTUC00GTDF` Arunachal, `20 Dec 2026`) are downloaded and extracted (4 bands: Green/Red/NIR/SWIR). *Caveats:* both footprints sit adjacent to (not centered on) the current CartoDEM tiles, and raw-DN `MNDWI` thresholds misclassify winter topographic shadow as water (`22.7%` Ladakh, `46.9%` Arunachal) — terrain-illumination/reflectance calibration is needed before replacing the elevation-threshold clutter array in `src/netra/dem.py`.
 
 | AOI (`isro_cartodem_30m`) | Season (P90) | Random Mean | Highest-Peak | **NETRA Optimized** | **Blind-Zone Drop vs Peak** | Clear (P50) | MC P10–P90 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
