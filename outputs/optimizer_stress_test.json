@@ -1,0 +1,26 @@
+{
+  "ladakh_ridge": {
+    "n_radar": 4,
+    "n_eoir": 3,
+    "min_sep_m": 2400.0,
+    "highest_peak_pct": 21.05,
+    "plain_greedy_pct": 60.26,
+    "greedy_plus_1swap_pct": 60.17,
+    "full_swap_sa_pct": 60.17,
+    "blind_zone_pct": 39.83,
+    "swap_gain_pp": -0.09,
+    "sa_gain_pp": 0.0
+  },
+  "arunachal_valley": {
+    "n_radar": 4,
+    "n_eoir": 3,
+    "min_sep_m": 2400.0,
+    "highest_peak_pct": 14.58,
+    "plain_greedy_pct": 41.68,
+    "greedy_plus_1swap_pct": 41.68,
+    "full_swap_sa_pct": 41.68,
+    "blind_zone_pct": 58.32,
+    "swap_gain_pp": 0.0,
+    "sa_gain_pp": 0.0
+  }
+}
