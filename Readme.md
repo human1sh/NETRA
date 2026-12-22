@@ -5,7 +5,7 @@
 **N**etwork **E**valuation for **T**errain-aware **R**adar & **O**ptical **A**rray Siting  
 *(Unclassified reference implementation motivated by **iDEX DISC-X PS 59 — Defence Space Agency**)*
 
-> **Unclassified Sovereign-Data Notice:** Uses **100% ISRO data** (`Cartosat-1 CartoDEM 30 m` from NRSC Bhoonidhi + `INSAT-3DR` `CMK`/`HEM` from SAC MOSDAC), generic parameterized radar/LWIR EO-IR envelopes, and public atmospheric attenuation priors (`ITU-R P.838`, Koschmieder visibility). Zero non-ISRO satellite DEMs, no classified weapon specs or operational coordinates.
+> **Unclassified Sovereign-Data Notice:** Terrain and weather use **ISRO data** (`Cartosat-1 CartoDEM 30 m` from NRSC Bhoonidhi + `INSAT-3DR` `CMK`/`HEM` from SAC MOSDAC); **land cover / clutter classes are currently generated from elevation thresholds** (`src/netra/dem.py`). Uses generic parameterized radar/LWIR EO-IR envelopes and public atmospheric attenuation priors (`ITU-R P.838`, Koschmieder visibility). Zero non-ISRO satellite DEMs, no classified weapon specs or operational coordinates.
 
 ---
 
@@ -19,7 +19,7 @@ Evaluated across two contrasting Indian terrain regimes using **real downloaded 
 
 ---
 
-## 2. Headline Results (`100% ISRO CartoDEM 30 m`)
+## 2. Headline Results (`ISRO CartoDEM 30 m` + generated land cover)
 
 | AOI (`isro_cartodem_30m`) | Season (P90) | Random Mean | Highest-Peak | **NETRA Optimized** | **Blind-Zone Drop vs Peak** | Clear (P50) | MC P10–P90 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

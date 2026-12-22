@@ -1,4 +1,4 @@
-"""Terrain DEM loading: 100% sovereign ISRO Cartosat-1 CartoDEM 30 m (+ synthetic unit-test fallback)."""
+"""Terrain DEM loading: ISRO Cartosat-1 CartoDEM 30 m with elevation-derived land cover fallback (+ synthetic unit-test fallback)."""
 
 from __future__ import annotations
 
