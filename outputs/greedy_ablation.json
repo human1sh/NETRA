@@ -1,0 +1,24 @@
+{
+  "ladakh_ridge": {
+    "source": "isro_cartodem_30m",
+    "n_candidates": 230,
+    "random_mean_pct": 20.0,
+    "highest_peak_pct": 18.9,
+    "plain_greedy_pct": 47.55,
+    "greedy_plus_1swap_pct": 47.55,
+    "full_netra_swap_sa_pct": 47.55,
+    "gain_swap_over_greedy_pp": 0.0,
+    "gain_sa_over_swap_pp": 0.0
+  },
+  "arunachal_valley": {
+    "source": "isro_cartodem_30m",
+    "n_candidates": 169,
+    "random_mean_pct": 7.45,
+    "highest_peak_pct": 8.51,
+    "plain_greedy_pct": 23.84,
+    "greedy_plus_1swap_pct": 23.84,
+    "full_netra_swap_sa_pct": 23.84,
+    "gain_swap_over_greedy_pp": 0.0,
+    "gain_sa_over_swap_pp": 0.0
+  }
+}

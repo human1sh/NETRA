@@ -21,6 +21,16 @@ Evaluated across two contrasting Indian terrain regimes using **real downloaded 
 
 ## 2. Headline Results (`ISRO CartoDEM 30 m` + generated land cover)
 
+### Optimizer Ablation: Plain Greedy vs 1-Swap vs Simulated Annealing (`scripts/eval_greedy_vs_netra.py`)
+Saved to `outputs/greedy_ablation.json`.
+
+| AOI (`isro_cartodem_30m`) | Random Mean | Highest-Peak | Plain Greedy | Greedy + 1-Swap | Full NETRA (Swap + SA) | Gain from Swap / SA |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`ladakh_ridge`** | `20.00%` | `18.90%` | **`47.55%`** | `47.55%` | `47.55%` | **`+0.00 pp` / `+0.00 pp`** |
+| **`arunachal_valley`** | `7.45%` | `8.51%` | **`23.84%`** | `23.84%` | `23.84%` | **`+0.00 pp` / `+0.00 pp`** |
+
+- **Honest takeaway:** On both real CartoDEM AOIs, **plain submodular greedy achieves the exact same coverage** as greedy + 1-swap + simulated annealing (`+0.00 pp` incremental gain). Exact global optimality (`100.0%`) was only verified on `C(12, 2)` subsets; real land-cover raster ingestion (instead of elevation-derived clutter) and arbitrary user-AOI CLI remain open.
+
 | AOI (`isro_cartodem_30m`) | Season (P90) | Random Mean | Highest-Peak | **NETRA Optimized** | **Blind-Zone Drop vs Peak** | Clear (P50) | MC P10–P90 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Ladakh High-Altitude Ridge** | Winter Snow/Wind | 20.0% | 18.9% | **47.5%** | **35.3%** | 52.4% | 46.2–47.7% |
