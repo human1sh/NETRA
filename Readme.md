@@ -1,5 +1,7 @@
 # NETRA
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/) [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)](https://isocpp.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 [![CI](https://github.com/human1sh/NETRA/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/NETRA/actions/workflows/ci.yml)
 
 **N**etwork **E**valuation for **T**errain-aware **R**adar & **O**ptical **A**rray Siting  
